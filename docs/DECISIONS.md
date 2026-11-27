@@ -62,7 +62,7 @@ Employer and university logos are still not used. GitHub statistics are still no
 
 **Status:** accepted, 27 November 2026
 
-The verify job builds the site, runs the static smoke tests, and uploads `dist/engineering-lab/browser` with `actions/upload-artifact`. The deploy job downloads that artifact and publishes it with `actions/upload-pages-artifact`. It does not check out the repository or run `npm run build` again.
+The verify job builds the site, runs the static smoke tests, and uploads `dist/engineering-lab/browser` with `actions/upload-artifact` under the name `site`. The deploy job downloads that artifact and publishes it with `actions/upload-pages-artifact`. It does not check out the repository or run `npm run build` again. The Pages upload creates the only artifact named `github-pages`.
 
 **Trade-off:** the deploy job depends on artifact retention and on hidden files such as `.nojekyll` surviving the upload. The verify job requests `actions: write`, and both upload steps set `include-hidden-files`.
 

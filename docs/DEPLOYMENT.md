@@ -13,7 +13,7 @@ On every pull request and every push to `main`:
 5. `npm run build`
 6. `npm run smoke`, which serves `dist/engineering-lab/browser` and checks direct loads, refresh, and the 404 fallback
 
-The verify job then uploads that same `dist/engineering-lab/browser` directory as a workflow artifact. A push to `main` that passes verification downloads the artifact and publishes it with `actions/upload-pages-artifact` and `actions/deploy-pages`. The deploy job does not rebuild. Hidden files are included so `.nojekyll` is part of the artifact. Jekyll must not process the upload; Angular output contains paths Jekyll would otherwise drop.
+The verify job then uploads that same `dist/engineering-lab/browser` directory as a workflow artifact named `site`. A push to `main` that passes verification downloads `site` and publishes it with `actions/upload-pages-artifact` and `actions/deploy-pages`. The deploy job does not rebuild. `upload-pages-artifact` creates the single artifact named `github-pages` that Pages deploys. The verify upload must not use that name: `deploy-pages` fails when a run contains two artifacts named `github-pages`. Hidden files are included so `.nojekyll` is part of the artifact. Jekyll must not process the upload; Angular output contains paths Jekyll would otherwise drop.
 
 The workflow uses Node.js 22, which satisfies Angular 21. Local Node.js 24.13 is also within the engine range.
 

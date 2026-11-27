@@ -31,9 +31,9 @@ jobs:
       - run: npm run e2e
       - run: npm run build
       - run: npm run smoke
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: github-pages
+          name: site
           path: dist/engineering-lab/browser
           include-hidden-files: true
           retention-days: 1
@@ -50,9 +50,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
-          name: github-pages
+          name: site
           path: dist/engineering-lab/browser
       - uses: actions/upload-pages-artifact@v5
         with:
