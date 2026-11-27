@@ -38,15 +38,26 @@ Exit criteria: `npm run lint`, `npm test`, `npm run e2e`, and `npm run build` su
 
 ## Phase 2 — Professional website
 
-Status: **not started**
+Status: **verified** on 27 November 2026
 
-- Home composed from config: introduction, philosophy, exploration areas, featured work, résumé and profile links.
-- About: biography, timeline, education, interests, competencies, development objectives.
-- Résumé: summary, employment, education, skills, certifications, selected projects, print stylesheet, optional PDF.
-- Projects: filterable directory and case-study pages. Constantime is a placeholder record with no invented detail.
-- Contact: GitHub, LinkedIn, email, and résumé. No form.
+Verified in this environment:
 
-Exit criteria: pages render real config or an explicit empty state. Lint, unit tests, e2e, and production build pass.
+- `npm run lint`
+- `npm test` (11 content checks, 30 unit tests)
+- `npm run e2e` (12 Playwright tests)
+- `npm run build` prerendered 8 published routes. Initial bundle measured at 346.87 kB raw / 94.76 kB estimated transfer. Phase 1 was 337 kB / 92 kB. The budget is unchanged: 360 kB warning, 420 kB error.
+- `npm run smoke` (10 Playwright tests against the static artifact: direct load and refresh of every sitemap URL, unknown-path fallback, and a phone-width home page)
+- A separate local build with `INCLUDE_FIXTURES=1` prerendered 9 routes, including `/projects/local-case-study`, and the case-study HTML contained the problem, architecture, decisions, trade-offs, screenshot alt text, repository, and demo. That variable is not set for the published build. The published artifact has no fixture page and the sitemap has 8 URLs.
+
+Empty on purpose until supplied: employment, education, certifications, objectives, LinkedIn, email, résumé PDF, and published projects. Home, about, and the résumé omit those sections instead of printing "Not published".
+
+- Home: introduction, philosophy, technical background, exploration, profile links, and featured projects, writing, or experiments when those records exist.
+- About: biography, competencies, interests, and the timeline, education, certifications, and objectives when configured.
+- Résumé: summary, skills, optional employment with achievement bullets, education, certifications, featured projects, print stylesheet, and an optional PDF link.
+- Projects: searchable directory with technology, category, and status filters, plus prerendered case-study routes. The reusable template is `src/content/templates/project.md`.
+- Contact: GitHub, LinkedIn, email, and résumé from one link list. No form.
+
+Exit criteria: pages render real config or an explicit empty state. Lint, unit tests, e2e, production build, and static smoke tests pass.
 
 ## Phase 3 — Technical publishing
 

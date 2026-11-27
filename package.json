@@ -16,8 +16,9 @@
     "postbuild": "node scripts/prepare-pages.mjs",
     "watch": "ng build --watch --configuration development",
     "pretest": "node scripts/generate-content.mjs",
-    "test": "node --test scripts/content-lib.test.mjs && ng test --watch=false",
+    "test": "node --test scripts/content-lib.test.mjs scripts/site-paths.test.mjs && ng test --watch=false",
     "e2e": "playwright test",
+    "smoke": "playwright test -c playwright.production.config.ts",
     "lint": "ng lint",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

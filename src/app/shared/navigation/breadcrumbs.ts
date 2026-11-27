@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { segmentLabels } from '../../../config/navigation';
+import { projects } from '../../../content/registry';
 import { buildBreadcrumbs } from '../../core/navigation/breadcrumbs';
 
 @Component({
@@ -30,12 +31,16 @@ import { buildBreadcrumbs } from '../../core/navigation/breadcrumbs';
 })
 export class Breadcrumbs {
   private readonly router = inject(Router);
+  private readonly labels: Readonly<Record<string, string>> = {
+    ...segmentLabels,
+    ...Object.fromEntries(projects.map((project) => [project.slug, project.title])),
+  };
 
   protected readonly crumbs = toSignal(
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-      map((event) => buildBreadcrumbs(event.urlAfterRedirects, segmentLabels)),
+      map((event) => buildBreadcrumbs(event.urlAfterRedirects, this.labels)),
     ),
-    { initialValue: buildBreadcrumbs(this.router.url, segmentLabels) },
+    { initialValue: buildBreadcrumbs(this.router.url, this.labels) },
   );
 }

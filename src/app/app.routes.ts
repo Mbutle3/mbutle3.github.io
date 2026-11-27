@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { navigation } from '../config/navigation';
 import { Shell } from './layouts/shell/shell';
+import { projectPageDescription, projectPageTitle } from './features/projects/project-route';
 
 function page(path: string) {
   const item = navigation.find((entry) => entry.path === path);
@@ -39,6 +40,12 @@ export const routes: Routes = [
         loadComponent: () => import('./features/projects/projects-page').then((m) => m.ProjectsPage),
         title: projects.title,
         data: { description: projects.description },
+      },
+      {
+        path: 'projects/:slug',
+        loadComponent: () => import('./features/projects/project-page').then((m) => m.ProjectPage),
+        title: projectPageTitle,
+        resolve: { description: projectPageDescription },
       },
       {
         path: 'lab',

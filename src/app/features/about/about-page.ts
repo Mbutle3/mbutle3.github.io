@@ -1,37 +1,27 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { groupCompetencies, profile } from '../../../config/profile';
+import { site } from '../../../config/site.config';
+import { CredentialList } from '../../shared/profile/credential-list';
+import { Timeline } from '../../shared/profile/timeline';
+import { IndexList } from '../../shared/ui/index-list';
 import { SectionPage } from '../../shared/ui/section-page';
 
 @Component({
   selector: 'app-about-page',
-  imports: [SectionPage],
-  template: `
-    <app-section-page
-      eyebrow="Profile"
-      title="About"
-      summary="Competencies I use in practice. Employment, education, and certifications have not been published."
-    >
-      <div class="grid gap-10">
-        @for (group of groups; track group.group) {
-          <section [attr.aria-labelledby]="'competency-' + group.group">
-            <h2
-              [id]="'competency-' + group.group"
-              class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase"
-            >
-              {{ group.group }}
-            </h2>
-            <ul class="mt-3 divide-y divide-line border-y border-line">
-              @for (name of group.names; track name) {
-                <li class="py-2.5 text-sm">{{ name }}</li>
-              }
-            </ul>
-          </section>
-        }
-      </div>
-    </app-section-page>
-  `,
+  imports: [SectionPage, Timeline, CredentialList, IndexList],
+  templateUrl: './about-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AboutPage {
+  protected readonly site = site;
   protected readonly groups = groupCompetencies(profile.competencies);
+  protected readonly interests = profile.interests;
+  protected readonly employment = profile.employment;
+  protected readonly education = profile.education;
+  protected readonly certifications = profile.certifications;
+  protected readonly objectives = profile.objectives;
+
+  protected headingId(group: string): string {
+    return `competency-${group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+  }
 }

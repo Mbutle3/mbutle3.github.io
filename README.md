@@ -29,15 +29,17 @@ npm run e2e
 npm run build
 ```
 
-`npm test` validates content metadata and runs the Vitest unit suite. `npm run e2e` runs Playwright against the dev server and needs Chromium (`npx playwright install chromium`). `npm run build` prerenders the site and writes the GitHub Pages artifact to `dist/engineering-lab/browser`.
+`npm test` validates content metadata and runs the Vitest unit suite. `npm run e2e` runs Playwright against the dev server and needs Chromium (`npx playwright install chromium`). `npm run build` prerenders the site and writes the GitHub Pages artifact to `dist/engineering-lab/browser`. `npm run smoke` loads that artifact and checks direct navigation, refresh, and the 404 fallback.
 
 ## Where things live
 
 | Task | Place |
 | --- | --- |
-| Name, links, philosophy | `src/config/site.config.ts` |
+| Name, links, philosophy | `src/config/site.json` |
 | Skills, employment, education | `src/config/profile.ts` |
-| Navigation labels | `src/config/navigation.ts` |
+| Navigation labels | `src/config/navigation.json` |
+| Which collections have detail routes | `src/config/indexing.json` |
+| Project case-study template | `src/content/templates/project.md` |
 | Articles, notes, projects, experiments | `src/content/` |
 | Visual tokens | `src/styles.css` |
 

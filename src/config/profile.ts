@@ -9,6 +9,11 @@ export interface TimelineItem {
   title: string;
   organization: string;
   summary: string;
+  achievements?: readonly string[];
+}
+
+export function formatSpan(start: string, end: string | null): string {
+  return end ? `${start}–${end}` : `${start}–Present`;
 }
 
 export interface Credential {

@@ -46,4 +46,6 @@ Hover and theme changes may transition color or border. `prefers-reduced-motion:
 - `app-section-page` — eyebrow, `h1`, and summary for interior pages.
 - `app-empty-state` — a bordered note when a collection has no records.
 
-Print styles hide `.no-print` (header, footer, palette) and force a light page so the résumé can be printed from the browser.
+`.link-button` resets a button so it can sit beside `.content-link`. `.markdown` styles the case-study headings, lists, code, and images. Those rules live in `styles.css` rather than in generated class names.
+
+Print styles hide `.no-print` (header, footer, palette, skip link, breadcrumbs) and force a light page. Résumé entries avoid breaking across pages. External and mailto links on the résumé append their URL.

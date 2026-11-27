@@ -1,44 +1,32 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
+import schema from '../src/content/schema.json' with { type: 'json' };
 
-export const articleCategories = [
-  'Software Engineering',
-  'C# and .NET',
-  'Angular and TypeScript',
-  'Python',
-  'Algorithms',
-  'Mathematics',
-  'System Design',
-  'Cloud Engineering',
-  'Engineering Notes',
-];
-
-export const experimentCategories = [
-  'Data Structures and Algorithms',
-  'Computer Science',
-  'Mathematics',
-  'Distributed Systems',
-  'Backend Engineering',
-  'Concurrency',
-  'Networking',
-  'Databases',
-  'Security',
-  'Cloud Computing',
-  'Artificial Intelligence',
-];
-
-export const projectStatuses = ['idea', 'in-progress', 'completed', 'archived'];
-export const experimentStatuses = ['planned', 'in-progress', 'complete'];
+export const articleCategories = schema.articleCategories;
+export const experimentCategories = schema.experimentCategories;
+export const projectCategories = schema.projectCategories;
+export const projectStatuses = schema.projectStatuses;
+export const experimentStatuses = schema.experimentStatuses;
 
 const fields = {
   articles: ['title', 'description', 'category', 'tags', 'published', 'updated', 'slug'],
   notes: ['title', 'description', 'topic', 'tags', 'slug'],
-  projects: ['title', 'description', 'status', 'stack', 'repository', 'demo', 'featured', 'slug'],
+  projects: [
+    'title',
+    'description',
+    'status',
+    'category',
+    'stack',
+    'repository',
+    'demo',
+    'featured',
+    'slug',
+  ],
   experiments: ['title', 'description', 'category', 'status', 'related', 'slug', 'simulation'],
 };
 
 export function splitFrontmatter(source) {
-  const text = source.replace(/^\uFEFF/, '');
+  const text = source.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
   if (!text.startsWith('---')) {
     return { error: 'Missing opening frontmatter (---).' };
   }
@@ -193,6 +181,9 @@ export function validateDocument(kind, data, file) {
     if (!projectStatuses.includes(data.status)) {
       errors.push(`status must be one of: ${projectStatuses.join(', ')}.`);
     }
+    if (data.category !== undefined && !projectCategories.includes(data.category)) {
+      errors.push(`category must be one of: ${projectCategories.join(', ')}.`);
+    }
     requireStringList(data, 'stack', errors);
     if (data.repository !== undefined && !isHttpUrl(data.repository)) {
       errors.push('repository must be an http(s) URL.');
@@ -275,7 +266,7 @@ export function loadCollection(directory, kind) {
     const documentErrors = validateDocument(kind, parsed.data, file);
     errors.push(...documentErrors);
     if (documentErrors.length === 0) {
-      documents.push({ ...parsed.data, file });
+      documents.push({ ...parsed.data, body: split.body, file });
     }
   }
   errors.push(...findDuplicateSlugs(documents));

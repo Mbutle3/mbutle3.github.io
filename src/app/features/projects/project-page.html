@@ -1,0 +1,35 @@
+@if (project(); as project) {
+  <article>
+    <header class="border-b border-line pb-8">
+      <p class="font-mono text-[0.7rem] tracking-[0.18em] text-ink-faint uppercase">Case study</p>
+      <h1 class="mt-3 max-w-3xl text-3xl font-medium tracking-tight md:text-4xl">{{ project.title }}</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{{ project.description }}</p>
+      <p class="mt-4 font-mono text-xs text-ink-faint">
+        {{ statusLabels[project.status] }}
+        @if (project.category) {
+          · {{ project.category }}
+        }
+      </p>
+      <p class="mt-2 text-sm text-ink-soft">{{ project.stack.join(', ') }}</p>
+      @if (project.repository || project.demo) {
+        <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          @if (project.repository) {
+            <li>
+              <a class="content-link" [href]="project.repository" rel="noopener noreferrer">Repository</a>
+            </li>
+          }
+          @if (project.demo) {
+            <li>
+              <a class="content-link" [href]="project.demo" rel="noopener noreferrer">Live demo</a>
+            </li>
+          }
+        </ul>
+      }
+    </header>
+    @if (bodyHtml()) {
+      <div class="markdown mt-10 max-w-2xl" [innerHTML]="bodyHtml()"></div>
+    }
+  </article>
+} @else {
+  <app-not-found-page />
+}

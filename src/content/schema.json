@@ -1,0 +1,29 @@
+{
+  "articleCategories": [
+    "Software Engineering",
+    "C# and .NET",
+    "Angular and TypeScript",
+    "Python",
+    "Algorithms",
+    "Mathematics",
+    "System Design",
+    "Cloud Engineering",
+    "Engineering Notes"
+  ],
+  "experimentCategories": [
+    "Data Structures and Algorithms",
+    "Computer Science",
+    "Mathematics",
+    "Distributed Systems",
+    "Backend Engineering",
+    "Concurrency",
+    "Networking",
+    "Databases",
+    "Security",
+    "Cloud Computing",
+    "Artificial Intelligence"
+  ],
+  "projectCategories": ["Application", "Library", "Service", "Tooling", "Research"],
+  "projectStatuses": ["idea", "in-progress", "completed", "archived"],
+  "experimentStatuses": ["planned", "in-progress", "complete"]
+}

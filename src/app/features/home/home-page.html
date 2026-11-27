@@ -1,38 +1,134 @@
-<header class="border-b border-line pb-14 md:pb-20">
+<header class="border-b border-line pb-16 md:pb-20">
   <p class="font-mono text-[0.7rem] tracking-[0.18em] text-ink-faint uppercase">{{ site.role }}</p>
-  <h1 class="mt-4 max-w-3xl text-4xl font-medium tracking-tight text-ink md:text-5xl">
+  <h1 class="mt-5 max-w-3xl text-4xl font-medium tracking-tight text-ink md:text-5xl">
     {{ site.name }}
   </h1>
-  <p class="mt-8 max-w-2xl text-lg leading-relaxed text-ink-soft">{{ site.philosophy }}</p>
-  <p class="mt-4 max-w-2xl leading-relaxed text-ink-soft">{{ site.introduction }}</p>
-  <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+  <p class="mt-8 max-w-2xl text-xl leading-snug font-medium tracking-tight text-ink md:text-2xl">
+    {{ site.philosophy }}
+  </p>
+  <p class="mt-5 max-w-2xl leading-relaxed text-ink-soft">{{ site.introduction }}</p>
+  <ul aria-label="Profile" class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
     <li><a routerLink="/resume" class="content-link">Résumé</a></li>
-    <li>
-      <a class="content-link" [href]="site.github" rel="me noopener noreferrer">GitHub</a>
-    </li>
-    @if (site.linkedin) {
+    <li><a routerLink="/projects" class="content-link">Projects</a></li>
+    @for (link of links; track link.href) {
       <li>
-        <a class="content-link" [href]="site.linkedin" rel="me noopener noreferrer">LinkedIn</a>
-      </li>
-    }
-    @if (site.email) {
-      <li>
-        <a class="content-link" [href]="'mailto:' + site.email">Email</a>
+        <a class="content-link" [href]="link.href" [attr.rel]="link.rel">{{ link.label }}</a>
       </li>
     }
   </ul>
 </header>
 
-<section class="pt-14" aria-labelledby="exploration-heading">
-  <h2 id="exploration-heading" class="font-mono text-[0.7rem] tracking-[0.18em] text-ink-faint uppercase">
-    Current exploration
-  </h2>
-  <ol class="mt-6 border-y border-line">
-    @for (interest of interests; track interest.label) {
-      <li class="grid grid-cols-[3rem_1fr] items-baseline gap-4 border-b border-line py-3 last:border-b-0">
-        <span class="font-mono text-xs text-ink-faint">{{ interest.index }}</span>
-        <span>{{ interest.label }}</span>
-      </li>
-    }
-  </ol>
-</section>
+@if (groups.length > 0) {
+  <section class="pt-14" aria-labelledby="background-heading">
+    <h2 id="background-heading" class="font-mono text-[0.7rem] tracking-[0.18em] text-ink-faint uppercase">
+      Technical background
+    </h2>
+    <div class="mt-6 grid gap-8 sm:grid-cols-3">
+      @for (group of groups; track group.group) {
+        <div>
+          <h3 class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">
+            {{ group.group }}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed">{{ group.names.join(', ') }}</p>
+        </div>
+      }
+    </div>
+  </section>
+}
+
+@if (employment.length > 0) {
+  <section class="pt-14" aria-labelledby="experience-heading">
+    <h2 id="experience-heading" class="font-mono text-[0.7rem] tracking-[0.18em] text-ink-faint uppercase">
+      Experience
+    </h2>
+    <ol class="mt-6 border-y border-line">
+      @for (job of employment; track job.organization + job.title + job.start) {
+        <li class="border-b border-line py-4 last:border-b-0">
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 class="text-base font-medium">{{ job.title }}</h3>
+            <p class="font-mono text-xs text-ink-faint">{{ formatSpan(job.start, job.end) }}</p>
+          </div>
+          <p class="text-sm text-ink-soft">{{ job.organization }}</p>
+          @if (job.summary) {
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{{ job.summary }}</p>
+          }
+        </li>
+      }
+    </ol>
+    <p class="mt-4 text-sm"><a routerLink="/resume" class="content-link">Full résumé</a></p>
+  </section>
+}
+
+@if (interests.length > 0) {
+  <section class="pt-14" aria-labelledby="exploration-heading">
+    <h2 id="exploration-heading" class="font-mono text-[0.7rem] tracking-[0.18em] text-ink-faint uppercase">
+      Current exploration
+    </h2>
+    <div class="mt-6">
+      <app-index-list [items]="interests" />
+    </div>
+  </section>
+}
+
+@if (featured.length > 0) {
+  <section class="pt-14" aria-labelledby="featured-heading">
+    <h2 id="featured-heading" class="font-mono text-[0.7rem] tracking-[0.18em] text-ink-faint uppercase">
+      Featured projects
+    </h2>
+    <ol class="mt-6 border-y border-line">
+      @for (project of featured; track project.slug) {
+        <li class="border-b border-line py-4 last:border-b-0">
+          <a [routerLink]="['/projects', project.slug]" class="content-link">{{ project.title }}</a>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{{ project.description }}</p>
+          <p class="mt-2 font-mono text-xs text-ink-faint">
+            {{ statusLabel(project.status) }} · {{ project.stack.join(', ') }}
+          </p>
+        </li>
+      }
+    </ol>
+  </section>
+}
+
+@if (publications.length > 0) {
+  <section class="pt-14" aria-labelledby="writing-heading">
+    <h2 id="writing-heading" class="font-mono text-[0.7rem] tracking-[0.18em] text-ink-faint uppercase">
+      Recent writing
+    </h2>
+    <ol class="mt-6 border-y border-line">
+      @for (article of publications; track article.slug) {
+        <li class="border-b border-line py-4 last:border-b-0">
+          @if (articleHref(article); as href) {
+            <a [routerLink]="href" class="content-link">{{ article.title }}</a>
+          } @else {
+            <p>{{ article.title }}</p>
+          }
+          <p class="mt-1 font-mono text-xs text-ink-faint">{{ article.published }}</p>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{{ article.description }}</p>
+        </li>
+      }
+    </ol>
+    <p class="mt-4 text-sm"><a routerLink="/blog" class="content-link">All writing</a></p>
+  </section>
+}
+
+@if (experiments.length > 0) {
+  <section class="pt-14" aria-labelledby="experiments-heading">
+    <h2 id="experiments-heading" class="font-mono text-[0.7rem] tracking-[0.18em] text-ink-faint uppercase">
+      Experiments
+    </h2>
+    <ol class="mt-6 border-y border-line">
+      @for (experiment of experiments; track experiment.slug) {
+        <li class="border-b border-line py-4 last:border-b-0">
+          @if (experimentHref(experiment); as href) {
+            <a [routerLink]="href" class="content-link">{{ experiment.title }}</a>
+          } @else {
+            <p>{{ experiment.title }}</p>
+          }
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{{ experiment.description }}</p>
+          <p class="mt-2 font-mono text-xs text-ink-faint">Simulation · {{ experiment.category }}</p>
+        </li>
+      }
+    </ol>
+    <p class="mt-4 text-sm"><a routerLink="/lab" class="content-link">All experiments</a></p>
+  </section>
+}

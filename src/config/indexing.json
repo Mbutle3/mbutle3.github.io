@@ -1,0 +1,3 @@
+{
+  "routes": [{ "collection": "projects", "prefix": "/projects" }]
+}

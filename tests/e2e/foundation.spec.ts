@@ -18,14 +18,40 @@ test('theme toggle persists light mode', async ({ page }) => {
 
 test('command palette opens from the keyboard', async ({ page }) => {
   await page.goto('/');
-  await page.locator('body').click();
+  await page.waitForFunction(() =>
+    Object.keys(document.querySelector('app-command-palette') ?? {}).some((key) =>
+      key.startsWith('__ngContext__'),
+    ),
+  );
+  await page.locator('#main').click({ position: { x: 8, y: 8 } });
   await page.keyboard.press('Control+k');
   const dialog = page.getByRole('dialog', { name: 'Search' });
   await expect(dialog).toBeVisible();
-  await dialog.getByRole('combobox', { name: 'Search pages' }).fill('resume');
+  await expect(dialog.getByRole('combobox', { name: 'Search pages' })).toBeFocused();
+  await page.keyboard.type('resume');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/resume$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Michael Butler' })).toBeVisible();
+});
+
+test('command palette arrow keys choose the highlighted page', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Search' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Search' });
+  await expect(dialog.getByRole('combobox', { name: 'Search pages' })).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'About' })).toBeVisible();
+});
+
+test('escape closes search and restores focus', async ({ page }) => {
+  await page.goto('/');
+  const search = page.getByRole('button', { name: 'Search' });
+  await search.click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Search' })).toHaveCount(0);
+  await expect(search).toBeFocused();
 });
 
 test('skip link moves focus to content', async ({ page }) => {
@@ -35,6 +61,57 @@ test('skip link moves focus to content', async ({ page }) => {
   await expect(skip).toBeFocused();
   await skip.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
+});
+
+test('about and résumé render configured records and hide empty history', async ({ page }) => {
+  await page.goto('/about');
+  await expect(page.getByRole('heading', { level: 2, name: 'Technical competencies' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 3, name: 'Languages' })).toBeVisible();
+  await expect(page.getByText('C#', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Engineering interests' })).toBeVisible();
+  await expect(page.getByText('Not published')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 2, name: 'Experience' })).toHaveCount(0);
+
+  await page.goto('/resume');
+  await expect(page.getByRole('heading', { level: 2, name: 'Technical skills' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Summary' })).toBeVisible();
+  await expect(page.getByText('Not published')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 2, name: 'Experience' })).toHaveCount(0);
+});
+
+test('projects directory stays empty until a case study is published', async ({ page }) => {
+  await page.goto('/projects');
+  await expect(page.getByText('No case studies have been published.')).toBeVisible();
+  await expect(page.getByRole('searchbox')).toHaveCount(0);
+});
+
+test('contact lists the published profiles', async ({ page }) => {
+  await page.goto('/contact');
+  await expect(page.getByRole('link', { name: 'https://github.com/Mbutle3' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'View résumé' })).toBeVisible();
+  await expect(page.getByRole('term', { name: 'LinkedIn' })).toHaveCount(0);
+});
+
+test('home layout fits phone, tablet, and desktop widths', async ({ page }) => {
+  for (const width of [390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const overflows = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    );
+    expect(overflows).toBe(false);
+    await expect(page.getByRole('list', { name: 'Profile' }).getByRole('link', { name: 'Résumé' })).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Profile' }).getByRole('link', { name: 'Projects' })).toBeVisible();
+  }
+});
+
+test('résumé print layout hides the site chrome', async ({ page }) => {
+  await page.goto('/resume');
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByRole('heading', { level: 1, name: 'Michael Butler' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Technical skills' })).toBeVisible();
+  await expect(page.getByRole('banner')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Print' })).toBeHidden();
 });
 
 test('mobile navigation reaches notes', async ({ page }) => {

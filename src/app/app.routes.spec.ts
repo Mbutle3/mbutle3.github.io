@@ -8,5 +8,6 @@ describe('routes', () => {
     for (const item of navigation) {
       expect(registered.has(item.path)).toBe(true);
     }
+    expect(registered.has('/projects/:slug')).toBe(true);
   });
 });

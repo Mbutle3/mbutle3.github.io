@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import {
   articleCategories,
@@ -7,6 +8,7 @@ import {
   findDuplicateSlugs,
   isIsoDate,
   isSlug,
+  loadCollection,
   parseFrontmatter,
   splitFrontmatter,
   validateDocument,
@@ -68,9 +70,25 @@ test('checks calendar dates and slug shape', () => {
   assert.equal(isSlug('LRU_Cache'), false);
 });
 
-test('category lists match the TypeScript models', () => {
-  const source = readFileSync(new URL('../src/content/models.ts', import.meta.url), 'utf8');
-  for (const category of [...articleCategories, ...experimentCategories]) {
-    assert.ok(source.includes(`'${category}'`), category);
-  }
+test('category lists come from the shared schema', () => {
+  const schema = JSON.parse(readFileSync(new URL('../src/content/schema.json', import.meta.url), 'utf8'));
+  assert.deepEqual(articleCategories, schema.articleCategories);
+  assert.deepEqual(experimentCategories, schema.experimentCategories);
+});
+
+test('preserves the markdown body of the local project fixture', () => {
+  const directory = fileURLToPath(new URL('../fixtures/content/projects/', import.meta.url));
+  const result = loadCollection(directory, 'projects');
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.documents.length, 1);
+  assert.equal(result.documents[0].slug, 'local-case-study');
+  assert.match(result.documents[0].body, /## Problem/);
+  assert.match(result.documents[0].body, /Diagram of the fixture boundary/);
+});
+
+test('published output does not contain the local fixture', () => {
+  const manifest = readFileSync(new URL('../src/content/manifest.generated.ts', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
+  assert.doesNotMatch(manifest, /local-case-study/);
+  assert.doesNotMatch(sitemap, /local-case-study/);
 });

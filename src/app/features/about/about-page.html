@@ -1,0 +1,71 @@
+<app-section-page eyebrow="Profile" title="About" [summary]="site.introduction">
+  <p class="max-w-2xl text-lg leading-snug tracking-tight">{{ site.philosophy }}</p>
+
+  @if (groups.length > 0) {
+    <section class="mt-12" aria-labelledby="competencies-heading">
+      <h2 id="competencies-heading" class="text-lg font-medium tracking-tight">Technical competencies</h2>
+      <div class="mt-6 grid gap-8 sm:grid-cols-3">
+        @for (group of groups; track group.group) {
+          <section [attr.aria-labelledby]="headingId(group.group)">
+            <h3
+              [id]="headingId(group.group)"
+              class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase"
+            >
+              {{ group.group }}
+            </h3>
+            <ul class="mt-3 divide-y divide-line border-y border-line">
+              @for (name of group.names; track name) {
+                <li class="py-2.5 text-sm">{{ name }}</li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    </section>
+  }
+
+  @if (interests.length > 0) {
+    <section class="mt-12" aria-labelledby="interests-heading">
+      <h2 id="interests-heading" class="text-lg font-medium tracking-tight">Engineering interests</h2>
+      <div class="mt-4">
+        <app-index-list [items]="interests" />
+      </div>
+    </section>
+  }
+
+  @if (employment.length > 0) {
+    <section class="mt-12" aria-labelledby="experience-heading">
+      <h2 id="experience-heading" class="text-lg font-medium tracking-tight">Experience</h2>
+      <div class="mt-4">
+        <app-timeline [items]="employment" />
+      </div>
+    </section>
+  }
+
+  @if (education.length > 0) {
+    <section class="mt-12" aria-labelledby="education-heading">
+      <h2 id="education-heading" class="text-lg font-medium tracking-tight">Education</h2>
+      <div class="mt-4">
+        <app-timeline [items]="education" />
+      </div>
+    </section>
+  }
+
+  @if (certifications.length > 0) {
+    <section class="mt-12" aria-labelledby="certifications-heading">
+      <h2 id="certifications-heading" class="text-lg font-medium tracking-tight">Certifications</h2>
+      <div class="mt-4">
+        <app-credential-list [items]="certifications" />
+      </div>
+    </section>
+  }
+
+  @if (objectives.length > 0) {
+    <section class="mt-12" aria-labelledby="objectives-heading">
+      <h2 id="objectives-heading" class="text-lg font-medium tracking-tight">Professional development</h2>
+      <div class="mt-4">
+        <app-index-list [items]="objectives" />
+      </div>
+    </section>
+  }
+</app-section-page>

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { profileLinks } from '../../../config/profile-links';
 import { site } from '../../../config/site.config';
 import { SectionPage } from '../../shared/ui/section-page';
 
@@ -12,36 +13,27 @@ import { SectionPage } from '../../shared/ui/section-page';
       title="Contact"
       summary="Public professional paths. There is no contact form, because this site has no server."
     >
-      <dl class="max-w-2xl border-y border-line">
-        <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
-          <dt class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">GitHub</dt>
-          <dd>
-            <a class="content-link break-all" [href]="site.github" rel="me noopener noreferrer">{{
-              site.github
-            }}</a>
-          </dd>
-        </div>
-        @if (site.linkedin) {
-          <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
-            <dt class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">LinkedIn</dt>
+      <dl class="max-w-2xl divide-y divide-line border-y border-line">
+        @for (link of links; track link.href) {
+          <div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+            <dt class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">
+              {{ link.label }}
+            </dt>
             <dd>
-              <a class="content-link break-all" [href]="site.linkedin" rel="me noopener noreferrer">{{
-                site.linkedin
+              <a class="content-link break-all" [href]="link.href" [attr.rel]="link.rel">{{
+                link.text
               }}</a>
-            </dd>
-          </div>
-        }
-        @if (site.email) {
-          <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
-            <dt class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Email</dt>
-            <dd>
-              <a class="content-link break-all" [href]="'mailto:' + site.email">{{ site.email }}</a>
             </dd>
           </div>
         }
         <div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
           <dt class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Résumé</dt>
-          <dd><a routerLink="/resume" class="content-link">View résumé</a></dd>
+          <dd class="flex flex-wrap gap-x-5 gap-y-2">
+            <a routerLink="/resume" class="content-link">View résumé</a>
+            @if (site.resumePdf) {
+              <a class="content-link" [href]="site.resumePdf">Download PDF</a>
+            }
+          </dd>
         </div>
       </dl>
     </app-section-page>
@@ -50,4 +42,5 @@ import { SectionPage } from '../../shared/ui/section-page';
 })
 export class ContactPage {
   protected readonly site = site;
+  protected readonly links = profileLinks(site);
 }

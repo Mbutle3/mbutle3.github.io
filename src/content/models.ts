@@ -1,38 +1,23 @@
-export const articleCategories = [
-  'Software Engineering',
-  'C# and .NET',
-  'Angular and TypeScript',
-  'Python',
-  'Algorithms',
-  'Mathematics',
-  'System Design',
-  'Cloud Engineering',
-  'Engineering Notes',
-] as const;
+import schema from './schema.json';
+
+export const articleCategories = schema.articleCategories;
+export const experimentCategories = schema.experimentCategories;
+export const projectCategories = schema.projectCategories;
+export const projectStatuses = schema.projectStatuses;
+export const experimentStatuses = schema.experimentStatuses;
 
 export type ArticleCategory = (typeof articleCategories)[number];
-
-export const experimentCategories = [
-  'Data Structures and Algorithms',
-  'Computer Science',
-  'Mathematics',
-  'Distributed Systems',
-  'Backend Engineering',
-  'Concurrency',
-  'Networking',
-  'Databases',
-  'Security',
-  'Cloud Computing',
-  'Artificial Intelligence',
-] as const;
-
 export type ExperimentCategory = (typeof experimentCategories)[number];
-
-export const projectStatuses = ['idea', 'in-progress', 'completed', 'archived'] as const;
+export type ProjectCategory = (typeof projectCategories)[number];
 export type ProjectStatus = (typeof projectStatuses)[number];
-
-export const experimentStatuses = ['planned', 'in-progress', 'complete'] as const;
 export type ExperimentStatus = (typeof experimentStatuses)[number];
+
+export const projectStatusLabels: Record<string, string> = {
+  idea: 'Idea',
+  'in-progress': 'In progress',
+  completed: 'Completed',
+  archived: 'Archived',
+};
 
 export interface ArticleDocument {
   slug: string;
@@ -57,6 +42,7 @@ export interface ProjectDocument {
   title: string;
   description: string;
   status: ProjectStatus;
+  category?: ProjectCategory;
   stack: readonly string[];
   repository?: string;
   demo?: string;

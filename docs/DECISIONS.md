@@ -32,13 +32,29 @@ The résumé and identity are structured records edited rarely, so they are type
 
 **Trade-off:** the validator in `scripts/content-lib.mjs` and the types in `src/content/models.ts` can drift. A unit test fails if a category string is missing from the TypeScript list.
 
-## ADR 5 — Metadata manifest without article bodies
+## ADR 5 — Metadata manifest, bodies in separate generated files
+
+**Status:** accepted, 27 November 2026; updated the same day
+
+The generated manifest holds titles, descriptions, tags, and dates. Markdown bodies are preserved in `src/content/*-bodies.generated.ts`, one file per collection. The project case-study route imports the project file. Article, note, and experiment body files are generated and stay out of the client bundle until a route imports them.
+
+**Trade-off:** a case study ships every project body in its lazy chunk, not one file per slug. That is acceptable while the set of projects is small. The home page still does not ship essay text.
+
+## ADR 7 — The sitemap lists only deployed routes
 
 **Status:** accepted, 27 November 2026
 
-The generated manifest holds titles, descriptions, tags, and dates. Bodies stay in the Markdown files. When rendering lands, a detail route should load one document, not every essay, so the initial bundle stays small.
+`src/config/indexing.json` names the collections that have detail routes. The generator adds those paths to the sitemap and leaves the others out. `prepare-pages.mjs` rejects a sitemap URL that has no prerendered HTML file.
 
-**Trade-off:** the blog cannot render a full article yet. The pipeline already rejects bad metadata, which is the part that is expensive to retrofit.
+**Trade-off:** adding a blog or lab detail route requires an indexing entry as well as the Angular route. A missing entry keeps the URL out of the sitemap instead of advertising a 404.
+
+## ADR 8 — Deploy the artifact that passed verification
+
+**Status:** accepted, 27 November 2026
+
+The verify job builds the site, runs the static smoke tests, and uploads `dist/engineering-lab/browser` with `actions/upload-artifact`. The deploy job downloads that artifact and publishes it with `actions/upload-pages-artifact`. It does not check out the repository or run `npm run build` again.
+
+**Trade-off:** the deploy job depends on artifact retention and on hidden files such as `.nojekyll` surviving the upload. The verify job requests `actions: write`, and both upload steps set `include-hidden-files`.
 
 ## ADR 6 — `@lucide/angular` and IBM Plex
 

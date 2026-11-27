@@ -4,6 +4,11 @@ export interface CommandItem {
   description: string;
 }
 
+export function moveActiveIndex(current: number, count: number, direction: 1 | -1): number {
+  if (count <= 0) return 0;
+  return (current + direction + count) % count;
+}
+
 export function filterCommands(commands: readonly CommandItem[], query: string): CommandItem[] {
   const terms = query
     .trim()

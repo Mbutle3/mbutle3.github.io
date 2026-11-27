@@ -1,0 +1,89 @@
+<app-section-page
+  eyebrow="Case studies"
+  title="Projects"
+  summary="Each case study covers the problem, the architecture, the decisions, and the trade-offs."
+>
+  @if (projects.length === 0) {
+    <app-empty-state label="No projects published" message="No case studies have been published." />
+  } @else {
+    <div class="grid gap-4 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+      <label class="block">
+        <span class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Search</span>
+        <input
+          type="search"
+          class="mt-2 w-full border border-line bg-transparent px-3 py-2 text-sm text-ink outline-none"
+          placeholder="Title, stack, or description"
+          autocomplete="off"
+          [value]="query()"
+          (input)="onQuery($event)"
+        />
+      </label>
+      <label class="block">
+        <span class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Technology</span>
+        <select
+          class="mt-2 w-full border border-line bg-canvas px-3 py-2 text-sm text-ink"
+          [value]="technology()"
+          (change)="onTechnology($event)"
+        >
+          <option value="">All</option>
+          @for (item of options.technologies; track item) {
+            <option [value]="item">{{ item }}</option>
+          }
+        </select>
+      </label>
+      <label class="block">
+        <span class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Category</span>
+        <select
+          class="mt-2 w-full border border-line bg-canvas px-3 py-2 text-sm text-ink"
+          [value]="category()"
+          (change)="onCategory($event)"
+        >
+          <option value="">All</option>
+          @for (item of options.categories; track item) {
+            <option [value]="item">{{ item }}</option>
+          }
+        </select>
+      </label>
+      <label class="block">
+        <span class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Status</span>
+        <select
+          class="mt-2 w-full border border-line bg-canvas px-3 py-2 text-sm text-ink"
+          [value]="status()"
+          (change)="onStatus($event)"
+        >
+          <option value="">All</option>
+          @for (item of options.statuses; track item) {
+            <option [value]="item">{{ statusLabels[item] }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <p class="mt-6 font-mono text-xs text-ink-faint" aria-live="polite">{{ resultLabel(filtered().length) }}</p>
+
+    @if (filtered().length === 0) {
+      <p class="mt-4 text-sm text-ink-soft">No projects match these filters.</p>
+      <button type="button" class="link-button content-link mt-3 text-sm" (click)="clearFilters()">
+        Clear filters
+      </button>
+    } @else {
+      <ol class="mt-2 border-y border-line">
+        @for (project of filtered(); track project.slug) {
+          <li class="border-b border-line py-5 last:border-b-0">
+            <a [routerLink]="['/projects', project.slug]" class="content-link text-base">{{
+              project.title
+            }}</a>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{{ project.description }}</p>
+            <p class="mt-2 font-mono text-xs text-ink-faint">
+              {{ statusLabels[project.status] }}
+              @if (project.category) {
+                · {{ project.category }}
+              }
+              · {{ project.stack.join(', ') }}
+            </p>
+          </li>
+        }
+      </ol>
+    }
+  }
+</app-section-page>

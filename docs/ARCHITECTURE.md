@@ -29,11 +29,13 @@ Feature routes are lazy. The shell, theme toggle, and command palette are on eve
 
 ## Rendering
 
-`src/app/app.routes.server.ts` prerenders every route. The build on 27 November 2026 produced 8 static HTML files (home, about, projects, lab, blog, notes, résumé, contact).
+`src/app/app.routes.server.ts` prerenders every route. The published build on 27 November 2026 produced 8 static HTML files (home, about, projects, lab, blog, notes, résumé, contact).
 
-Unknown URLs have no file. `scripts/prepare-pages.mjs` copies `index.csr.html` to `404.html`. GitHub Pages serves that file and leaves the requested path in the address bar, so the client router can show the in-app not-found page. Prerendered URLs do not use that fallback; they are real HTML.
+Project case studies are the parameterized route `projects/:slug`. `getPrerenderParams` returns one entry per published project, with `PrerenderFallback.None`, so only those slugs become HTML. The published build has no projects, so it emits `projects/index.html` and no slug directories. A local check with `INCLUDE_FIXTURES=1` prerendered `/projects/local-case-study` and then the published build was restored.
 
-Direct refresh works for every route that was prerendered. A route added later is safe on refresh only after it is included in the prerender (static paths are picked up from the router config; parameterized routes will need `getPrerenderParams`).
+Unknown URLs have no file. `scripts/prepare-pages.mjs` copies `index.csr.html` to `404.html`. GitHub Pages serves that file and leaves the requested path in the address bar, so the client router can show the in-app not-found page. Prerendered URLs do not use that fallback; they are real HTML. `prepare-pages.mjs` fails the build if a sitemap URL has no matching HTML file.
+
+Direct refresh works for every route that was prerendered. `npm run smoke` loads the static artifact through `scripts/static-server.mjs`, which serves prerendered files with status 200 and `404.html` with status 404.
 
 ## Theme
 
@@ -43,10 +45,17 @@ Dark is the default. The inline script in `src/index.html` applies a stored `lig
 
 Components do not embed articles or job history. They read:
 
-- `src/config/site.config.ts` and `src/config/profile.ts` for professional data
-- `src/content/manifest.generated.ts` for Markdown collections
+- `src/config/site.json` for identity and public links, re-exported by `src/config/site.config.ts`
+- `src/config/navigation.json` for route labels, re-exported by `src/config/navigation.ts`
+- `src/config/profile.ts` for competencies, interests, and career records
+- `src/content/manifest.generated.ts` for collection metadata
+- `src/content/*-bodies.generated.ts` for Markdown bodies
 
-`scripts/generate-content.mjs` scans `src/content/{articles,notes,projects,experiments}`, validates frontmatter, rejects duplicate slugs, and writes the manifest plus `public/sitemap.xml`. `prestart`, `pretest`, and `prebuild` run it. The manifest currently stores metadata only. Article bodies stay in the Markdown files until the publishing phase loads them from the lazy route, so the home page does not ship every essay.
+`scripts/generate-content.mjs` scans `src/content/{articles,notes,projects,experiments}`, validates frontmatter, rejects duplicate slugs, and writes the manifest, one body file per collection, and `public/sitemap.xml`. `prestart`, `pretest`, and `prebuild` run it. The manifest stays metadata-only. A case-study route imports `project-bodies.generated.ts`; article, note, and experiment bodies are generated and are not imported until those routes exist.
+
+`src/config/indexing.json` lists the collections that have deployed detail routes. Today that list is projects. The sitemap adds `/projects/<slug>` for each published project and does not add blog, note, or lab detail URLs. `scripts/site-paths.mjs` is the shared path mapping used by the generator and by `prepare-pages.mjs`. The canonical URL and navigation paths are read from the JSON files, not from regular expressions.
+
+`INCLUDE_FIXTURES=1` also loads `fixtures/content`. That switch is for local prerender checks. The published workflow does not set it.
 
 ## Future HTTP APIs
 
@@ -54,11 +63,13 @@ When an external service is actually needed, call it from a function under `src/
 
 ## Performance budget
 
-Measured with `npm run build` on 27 November 2026:
+Measured with `npm run build` on 27 November 2026, after the Phase 2 pages:
 
 | | Raw | Estimated transfer |
 | --- | ---: | ---: |
-| Initial JavaScript and CSS | 337 kB | 92 kB |
+| Initial JavaScript and CSS | 346.87 kB | 94.76 kB |
+
+Phase 1 measured 337 kB raw / 92 kB estimated transfer. The case-study Markdown renderer stays in the lazy project route.
 
 `angular.json` warns above 360 kB raw and fails above 420 kB raw. Those numbers are the Angular builder's uncompressed initial budget. They are not a Lighthouse score. Lighthouse is still outstanding; see the roadmap.
 

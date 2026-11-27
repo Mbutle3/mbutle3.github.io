@@ -11,8 +11,9 @@ On every pull request and every push to `main`:
 3. `npm test`
 4. Playwright Chromium install and `npm run e2e`
 5. `npm run build`
+6. `npm run smoke`, which serves `dist/engineering-lab/browser` and checks direct loads, refresh, and the 404 fallback
 
-A push to `main` that passes those steps uploads `dist/engineering-lab/browser` with `actions/upload-pages-artifact` and deploys it with `actions/deploy-pages`. Hidden files are included so `.nojekyll` is part of the artifact. Jekyll must not process the upload; Angular output contains paths Jekyll would otherwise drop.
+The verify job then uploads that same `dist/engineering-lab/browser` directory as a workflow artifact. A push to `main` that passes verification downloads the artifact and publishes it with `actions/upload-pages-artifact` and `actions/deploy-pages`. The deploy job does not rebuild. Hidden files are included so `.nojekyll` is part of the artifact. Jekyll must not process the upload; Angular output contains paths Jekyll would otherwise drop.
 
 The workflow uses Node.js 22, which satisfies Angular 21. Local Node.js 24.13 is also within the engine range.
 
@@ -48,7 +49,9 @@ A path with no file returns `404.html`, which is a copy of the client shell (`in
 
 ```bash
 npm run build
-npx --yes serve dist/engineering-lab/browser
+npm run smoke
 ```
 
-`serve` is only a local preview. It is not part of the deployed system.
+`npm run smoke` serves `dist/engineering-lab/browser` with `scripts/static-server.mjs` on `http://127.0.0.1:4173`. That server returns prerendered HTML for real routes and `404.html` for anything else, which is the GitHub Pages behavior the smoke tests assert. It is not part of the deployed system.
+
+`INCLUDE_FIXTURES=1 npm run build` prerenders the local case-study fixture as well. Unset the variable and run `npm run build` again before publishing. The fixture must not remain in `src/content/manifest.generated.ts` or `public/sitemap.xml`.
