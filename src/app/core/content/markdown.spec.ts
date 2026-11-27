@@ -22,5 +22,6 @@ describe('renderMarkdown', () => {
     const image = renderMarkdown('![Diagram of the fixture boundary](/images/fixtures/local-case-study.svg)');
     expect(image).toContain('src="/images/fixtures/local-case-study.svg"');
     expect(image).toContain('alt="Diagram of the fixture boundary"');
+    expect(image).toContain('loading="lazy"');
   });
 });

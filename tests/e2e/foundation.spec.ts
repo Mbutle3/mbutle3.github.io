@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 test('home identifies the engineer and primary navigation works', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Michael Butler' })).toBeVisible();
-  await expect(page.getByText('Software engineer. Builder. Lifelong learner.')).toBeVisible();
-  await expect(page.getByText('Backend Systems & Applied Computer Science')).toBeVisible();
+  await expect(page.getByText('Software engineer at Wells Fargo.')).toBeVisible();
+  await expect(page.getByText('Enterprise software and applied computer science')).toBeVisible();
   await page.waitForFunction(() => {
     const data = document.getElementById('structured-data')?.textContent ?? '';
     return data.includes('Michael Antonio Butler') && data.includes('https://mbutle3.github.io/') && !data.includes('telephone');
@@ -58,6 +58,7 @@ test('escape closes search and restores focus', async ({ page }) => {
   await page.goto('/');
   const search = page.getByRole('button', { name: 'Search' });
   await search.click();
+  await expect(page.getByRole('dialog', { name: 'Search' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Search' })).toHaveCount(0);
   await expect(search).toBeFocused();
@@ -93,14 +94,16 @@ test('about and résumé render the published professional record', async ({ pag
   await expect(page.getByText('Not published')).toHaveCount(0);
 });
 
-test('Constantime is listed as in-development work', async ({ page }) => {
+test('Constantime is the published flagship project', async ({ page }) => {
   await page.goto('/projects');
   await expect(page.getByRole('searchbox', { name: 'Search' })).toBeVisible();
   await page.getByRole('link', { name: 'Constantime' }).click();
   await expect(page).toHaveURL(/\/projects\/constantime$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Constantime' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: 'Status' })).toBeVisible();
-  await expect(page.getByText('in development', { exact: false }).first()).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Overview' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Visit Constantime' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Repository' })).toHaveCount(0);
+  await expect(page.getByText('Vite', { exact: true })).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole('heading', { level: 1, name: 'Constantime' })).toBeVisible();
 });
@@ -109,7 +112,8 @@ test('contact lists the published profiles', async ({ page }) => {
   await page.goto('/contact');
   await expect(page.getByRole('link', { name: 'https://github.com/Mbutle3' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'View résumé' })).toBeVisible();
-  await expect(page.getByRole('term', { name: 'LinkedIn' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'https://www.linkedin.com/in/mbutle3/' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open PDF' })).toBeVisible();
 });
 
 test('home layout fits phone, tablet, and desktop widths', async ({ page }) => {

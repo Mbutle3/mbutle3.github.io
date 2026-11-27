@@ -31,6 +31,6 @@
     "Educational Software",
     "Research"
   ],
-  "projectStatuses": ["idea", "in-progress", "completed", "archived"],
+  "projectStatuses": ["idea", "in-progress", "live", "completed", "archived"],
   "experimentStatuses": ["planned", "in-progress", "complete"]
 }

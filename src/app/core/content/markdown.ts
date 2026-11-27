@@ -75,7 +75,9 @@ function inline(source: string): string {
     if (image?.[2] !== undefined) {
       const url = safeUrl(image[2]);
       const alt = escapeHtml(image[1] ?? '');
-      html += url ? `<img src="${escapeHtml(url)}" alt="${alt}">` : alt;
+      html += url
+        ? `<img src="${escapeHtml(url)}" alt="${alt}" loading="lazy" decoding="async">`
+        : alt;
       index += image[0].length;
       continue;
     }

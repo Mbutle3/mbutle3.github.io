@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { profileLinks } from '../../../config/profile-links';
 import { formatLocation, site } from '../../../config/site.config';
+import { ResumeActions } from '../../shared/profile/resume-actions';
 import { SectionPage } from '../../shared/ui/section-page';
 
 @Component({
   selector: 'app-contact-page',
-  imports: [SectionPage, RouterLink],
+  imports: [SectionPage, ResumeActions],
   template: `
     <app-section-page
       eyebrow="Contact"
@@ -28,11 +28,8 @@ import { SectionPage } from '../../shared/ui/section-page';
         }
         <div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
           <dt class="text-sm text-ink-soft">Résumé</dt>
-          <dd class="flex flex-wrap gap-3">
-            <a routerLink="/resume" class="btn btn-secondary">View résumé</a>
-            @if (site.resumePdf) {
-              <a class="btn btn-secondary" [href]="site.resumePdf">Download PDF</a>
-            }
+          <dd>
+            <app-resume-actions />
           </dd>
         </div>
       </dl>
@@ -41,7 +38,6 @@ import { SectionPage } from '../../shared/ui/section-page';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ContactPage {
-  protected readonly site = site;
   protected readonly location = formatLocation(site.location);
   protected readonly links = profileLinks(site);
 }

@@ -32,6 +32,7 @@ export interface SiteConfig {
   linkedin: string | null;
   email: string | null;
   resumePdf: string | null;
+  resumeSite: string | null;
   headshot: Headshot | null;
 }
 

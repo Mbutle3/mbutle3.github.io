@@ -406,11 +406,16 @@ body {
 
 .markdown img {
   display: block;
+  width: 100%;
   max-width: 100%;
   height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: contain;
+  object-position: center;
   margin-top: 1rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 
 @media (prefers-reduced-motion: reduce) {

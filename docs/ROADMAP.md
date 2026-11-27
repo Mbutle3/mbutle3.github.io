@@ -69,7 +69,7 @@ Applied on 27 November 2026 from supplied professional facts. Verified again in 
 - `npm run build` prerendered 9 routes, including `/projects/constantime`. Initial bundle 356.24 kB raw / 97.51 kB estimated transfer, under the 360 kB warning.
 - `npm run smoke` (11 tests). Direct load and refresh include the Constantime case study.
 
-Employment dates, achievement bullets, LinkedIn, email, a headshot, and a résumé PDF are still unset. Constantime is published as in development, without a repository, demo, screenshots, or usage metrics.
+That pass left employment dates, achievement bullets, LinkedIn, email, a headshot, and a résumé PDF unset, and published Constantime as in development. Authentic professional content, below, replaces those facts.
 
 ### Visual refinement
 
@@ -82,6 +82,22 @@ Applied on 27 November 2026 without a framework change. The home page, navigatio
 Reviewed in Playwright at 1440×900, 1920×1080, 768×1024, and 390×844, in dark and light, for home, about, résumé, projects, the laboratory, and the blog. The first capture showed a duplicated .NET wordmark and a hero card that repeated the introduction. Both were corrected and the pages were captured again. Screenshot files are local and are not committed.
 
 Not added, on purpose: employer logos, university logos, GitHub statistics, laboratory controls without a simulation, article math rendering, a headshot, and invented project screenshots. Playwright checks overflow from 360px through 1920px. The production build measured 365.76 kB raw / 99.43 kB estimated transfer. The warning budget is 380 kB. Lighthouse was not run.
+
+### Authentic professional content
+
+Applied on 27 November 2026 from the résumé PDF at `https://mbutle3.github.io/Resume/Resume.pdf` and from Constantime's public site and repository documentation. The native résumé stays at `/resume`. The original PDF and the separate `/Resume/` site stay external. Constantime is the featured live product. CLOO links to its public app. Taskology stays in the directory without a live button because `https://taskology.tools/` did not open.
+
+How to refresh that content is in `docs/CONTENT_GUIDE.md`. `npm run content` regenerates the manifest from local Markdown. It does not download the résumé or Constantime.
+
+Verified in this environment:
+
+- `npm run lint`
+- `npm test` (11 content checks, 33 unit tests)
+- `npm run e2e` (12 Playwright tests)
+- `npm run build` prerendered 11 routes. Initial bundle 366.29 kB raw / 97.85 kB estimated transfer, under the 380 kB warning.
+- `npm run smoke` after that build.
+
+Still absent, on purpose: a headshot, a certification year, an education start year, authenticated Constantime screenshots, a Taskology screenshot, and a link to the private Constantime repository.
 
 ## Phase 3 — Technical publishing
 

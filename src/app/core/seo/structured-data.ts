@@ -1,5 +1,6 @@
 import { publicIdentity } from '../../../config/profile-identity';
 import { site } from '../../../config/site.config';
+import { projects } from '../../../content/registry';
 
 export function structuredData(): readonly Record<string, unknown>[] {
   const sameAs = [site.github, site.linkedin].filter((value): value is string => typeof value === 'string');
@@ -64,7 +65,22 @@ export function structuredData(): readonly Record<string, unknown>[] {
       '@context': 'https://schema.org',
       ...person,
     },
+    ...softwareApplications(),
   ];
+}
+
+function softwareApplications(): Record<string, unknown>[] {
+  return projects
+    .filter((project) => typeof project.demo === 'string')
+    .map((project) => ({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: project.title,
+      description: project.description,
+      url: project.demo,
+      applicationCategory: project.category ?? 'SoftwareApplication',
+      author: { '@type': 'Person', name: site.name, url: `${site.url}/` },
+    }));
 }
 
 export function absoluteAsset(path: string): string {

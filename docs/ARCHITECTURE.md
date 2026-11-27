@@ -29,7 +29,7 @@ Feature routes are lazy. The shell, theme toggle, and command palette are on eve
 
 ## Rendering
 
-`src/app/app.routes.server.ts` prerenders every route. The published build on 27 November 2026 produced 9 static HTML files: the eight section pages plus `/projects/constantime`.
+`src/app/app.routes.server.ts` prerenders every route. The published build on 27 November 2026 produced 11 static HTML files: the eight section pages plus `/projects/constantime`, `/projects/cloo`, and `/projects/taskology`. The initial bundle was 366.29 kB raw / 97.85 kB estimated transfer.
 
 Project case studies are the parameterized route `projects/:slug`. `getPrerenderParams` returns one entry per published project, with `PrerenderFallback.None`, so only those slugs become HTML. A local check with `INCLUDE_FIXTURES=1` can prerender an extra fixture route; that variable stays unset for the published build.
 
@@ -63,11 +63,11 @@ When an external service is actually needed, call it from a function under `src/
 
 ## Performance budget
 
-Measured with `npm run build` on 27 November 2026, after the portfolio redesign:
+Measured with `npm run build` on 27 November 2026, after the professional-content update:
 
 | | Raw | Estimated transfer |
 | --- | ---: | ---: |
-| Initial JavaScript and CSS | 365.76 kB | 99.43 kB |
+| Initial JavaScript and CSS | 366.29 kB | 97.85 kB |
 
 Phase 1 measured 337 kB raw / 92 kB estimated transfer. The shared stylesheet now includes the portfolio utilities, so the warning line in `angular.json` is 380 kB. The build fails above 420 kB raw. Those numbers are the Angular builder's uncompressed initial budget. They are not a Lighthouse score. Lighthouse is still outstanding; see the roadmap.
 

@@ -14,12 +14,15 @@
         }
       </ul>
     }
-    <p class="no-print mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-      @if (site.resumePdf) {
-        <a class="content-link" [href]="site.resumePdf">Download PDF</a>
-      }
-      <button type="button" class="link-button content-link" (click)="printResume()">Print</button>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
+      This page is the Engineering Lab résumé. The original résumé is a separate site and PDF, so the two can be updated on different schedules.
     </p>
+    <div class="no-print mt-4 flex flex-col gap-3">
+      <app-resume-actions [showNative]="false" />
+      <p>
+        <button type="button" class="link-button content-link text-sm" (click)="printResume()">Print</button>
+      </p>
+    </div>
   </header>
 
   <section class="resume-block mt-10" aria-labelledby="summary-heading">

@@ -12,7 +12,7 @@ export const publicIdentity = {
   schoolLocation: 'Greensboro, North Carolina',
   credentials: [
     {
-      name: 'Microsoft Certified: Azure Fundamentals (AZ-900)',
+      name: 'Microsoft Azure Fundamentals (AZ-900)',
       issuer: 'Microsoft',
       year: null,
       url: null,

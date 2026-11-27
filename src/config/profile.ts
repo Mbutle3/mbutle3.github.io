@@ -21,6 +21,7 @@ export function formatSpan(item: Pick<TimelineItem, 'start' | 'end' | 'current'>
   if (item.start && item.end) return `${item.start}–${item.end}`;
   if (item.start && item.current) return `${item.start}–Present`;
   if (item.start) return item.start;
+  if (item.end) return item.end;
   if (item.current) return 'Present';
   return '';
 }
@@ -62,54 +63,66 @@ export function groupCompetencies(items: readonly Competency[]): CompetencyGroup
   return groups;
 }
 
-const professional = 'Professional work';
-const exposure = 'Professional exposure, not a claimed specialty';
-const academic = 'Academic study and ongoing practice';
+const employment = 'Named in an employment description on the résumé.';
+const exposure =
+  'Named while supporting delivery, testing, or deployment. Not a claimed infrastructure specialty.';
+const listed = 'Listed in the résumé skills section, and not repeated in a role description.';
+const product = 'Named in a personal project on the résumé, not in an employment description.';
 
 export const profile = {
   biography: [
-    'I am a software engineer and a computer science graduate of North Carolina Agricultural and Technical State University.',
-    'My work at Wells Fargo has exposed me to enterprise software development, application modernization, cloud technologies, automated delivery, and the constraints of maintaining software in a large organization.',
-    'I am interested in how software works beyond a framework. I am strengthening my knowledge of algorithms, object-oriented design, concurrency, distributed systems, mathematics, and software architecture.',
-    'Effective engineering holds theoretical understanding and practical implementation together. Engineering Lab is where I document that work and turn concepts into software.',
+    'I am a software engineer at Wells Fargo in Charlotte, North Carolina, and a computer science graduate of North Carolina Agricultural and Technical State University.',
+    'Since July 2024 I have built and supported financial systems with C#, .NET, Angular, SQL Server, and Azure. Before that I interned at Cigna Healthcare, Apex Analytix, and Marathon Petroleum.',
+    'I am interested in how software works beyond a framework. I study algorithms, object-oriented design, concurrency, distributed systems, mathematics, and software architecture.',
+    'Engineering Lab is where I document that study and the software I build, including Constantime.',
   ],
   experienceNote:
-    'Across these roles I have been exposed to enterprise application development, C# and .NET, Angular, TypeScript and JavaScript, REST APIs, application modernization, cloud infrastructure, containerized environments, continuous integration and delivery, application monitoring, and collaborative development. Achievement-level detail can be added from a résumé later. Dates are omitted until they are verified.',
+    'Titles, dates, and bullets follow the original résumé PDF. This page does not add results that PDF does not state.',
   competencies: [
-    { name: 'C#', group: 'Programming Languages', note: professional },
-    { name: 'Python', group: 'Programming Languages', note: professional },
-    { name: 'TypeScript', group: 'Programming Languages', note: professional },
-    { name: 'JavaScript', group: 'Programming Languages', note: professional },
-    { name: 'SQL', group: 'Programming Languages', note: professional },
-    { name: '.NET', group: 'Backend Engineering', note: `${professional}. Design patterns are also an active area of study.` },
-    { name: 'ASP.NET Core', group: 'Backend Engineering', note: professional },
-    { name: 'REST APIs', group: 'Backend Engineering', note: professional },
-    { name: 'Object-oriented programming', group: 'Backend Engineering', note: professional },
-    { name: 'Software design patterns', group: 'Backend Engineering', note: professional },
-    { name: 'Angular', group: 'Frontend Engineering', note: professional },
-    { name: 'TypeScript', group: 'Frontend Engineering', note: professional },
-    { name: 'HTML', group: 'Frontend Engineering', note: professional },
-    { name: 'CSS', group: 'Frontend Engineering', note: professional },
-    { name: 'Microsoft Azure', group: 'Cloud and Infrastructure', note: exposure },
-    { name: 'Azure Kubernetes Service', group: 'Cloud and Infrastructure', note: exposure },
-    { name: 'Kubernetes', group: 'Cloud and Infrastructure', note: exposure },
-    { name: 'OpenShift', group: 'Cloud and Infrastructure', note: exposure },
-    { name: 'Docker', group: 'Cloud and Infrastructure', note: exposure },
-    { name: 'Helm', group: 'Cloud and Infrastructure', note: exposure },
-    { name: 'Terraform', group: 'Cloud and Infrastructure', note: exposure },
-    { name: 'Git', group: 'DevOps and Software Delivery', note: exposure },
-    { name: 'GitHub', group: 'DevOps and Software Delivery', note: exposure },
-    { name: 'GitHub Actions', group: 'DevOps and Software Delivery', note: exposure },
-    { name: 'Jenkins', group: 'DevOps and Software Delivery', note: exposure },
-    { name: 'Harness', group: 'DevOps and Software Delivery', note: exposure },
-    { name: 'CI/CD pipelines', group: 'DevOps and Software Delivery', note: exposure },
-    { name: 'Splunk', group: 'Monitoring and Observability', note: exposure },
-    { name: 'AppDynamics', group: 'Monitoring and Observability', note: exposure },
-    { name: 'Data structures', group: 'Computer Science', note: academic },
-    { name: 'Algorithms', group: 'Computer Science', note: academic },
-    { name: 'Algorithmic complexity', group: 'Computer Science', note: academic },
-    { name: 'Object-oriented design', group: 'Computer Science', note: academic },
-    { name: 'Problem-solving', group: 'Computer Science', note: academic },
+    { name: 'C#', group: 'Languages in employment', note: employment },
+    { name: 'TypeScript', group: 'Languages in employment' },
+    { name: 'JavaScript', group: 'Languages in employment' },
+    { name: 'Java', group: 'Languages in employment' },
+    { name: 'SQL', group: 'Languages in employment' },
+    { name: 'HTML', group: 'Languages in employment' },
+    { name: 'CSS', group: 'Languages in employment' },
+    { name: 'Python', group: 'Languages listed on the résumé', note: listed },
+    { name: '.NET', group: 'Application engineering', note: employment },
+    { name: 'ASP.NET Core', group: 'Application engineering' },
+    { name: 'Entity Framework', group: 'Application engineering' },
+    { name: 'LINQ', group: 'Application engineering' },
+    { name: 'Angular', group: 'Application engineering' },
+    { name: 'React', group: 'Application engineering' },
+    { name: 'Kafka', group: 'Application engineering' },
+    { name: 'SQL Server', group: 'Application engineering' },
+    { name: 'Microsoft Azure', group: 'Delivery and infrastructure', note: exposure },
+    { name: 'Amazon Web Services', group: 'Delivery and infrastructure' },
+    { name: 'Azure Kubernetes Service', group: 'Delivery and infrastructure' },
+    { name: 'OpenShift', group: 'Delivery and infrastructure' },
+    { name: 'Helm', group: 'Delivery and infrastructure' },
+    { name: 'HashiCorp Vault', group: 'Delivery and infrastructure' },
+    { name: 'Liquibase', group: 'Delivery and infrastructure' },
+    { name: 'Playwright', group: 'Delivery and infrastructure' },
+    { name: 'PostgreSQL', group: 'Also listed on the résumé', note: listed },
+    { name: 'MongoDB', group: 'Also listed on the résumé' },
+    { name: 'Firebase', group: 'Also listed on the résumé' },
+    { name: 'Docker', group: 'Also listed on the résumé' },
+    { name: 'Kubernetes', group: 'Also listed on the résumé' },
+    { name: 'Terraform', group: 'Also listed on the résumé' },
+    { name: 'Jenkins', group: 'Also listed on the résumé' },
+    { name: 'Harness', group: 'Also listed on the résumé' },
+    { name: 'Splunk', group: 'Also listed on the résumé' },
+    { name: 'AppDynamics', group: 'Also listed on the résumé' },
+    { name: 'React Native', group: 'Also listed on the résumé' },
+    { name: 'Git', group: 'Also listed on the résumé' },
+    { name: 'GitHub', group: 'Also listed on the résumé' },
+    { name: 'Next.js', group: 'Personal products', note: product },
+    { name: 'Supabase', group: 'Personal products' },
+    { name: 'Vite', group: 'Personal products' },
+    { name: 'Node.js', group: 'Personal products' },
+    { name: 'Express', group: 'Personal products' },
+    { name: 'FastAPI', group: 'Personal products' },
+    { name: 'Stripe', group: 'Personal products' },
   ] satisfies Competency[],
   exploration: [
     {
@@ -185,27 +198,71 @@ export const profile = {
   ] satisfies Principle[],
   employment: [
     {
-      start: null,
-      end: null,
-      current: false,
-      title: 'Technology Analyst, Software Engineering Development Program',
-      organization: publicIdentity.employer,
-      summary:
-        'Earlier role in the software engineering development program at Wells Fargo, before the current software engineering position. Financial services.',
-    },
-    {
-      start: null,
+      start: 'July 2024',
       end: null,
       current: true,
       title: 'Software Engineer',
       organization: publicIdentity.employer,
-      summary: 'Current software engineering role in financial services and enterprise technology.',
+      location: 'Charlotte, North Carolina',
+      summary: 'Building and supporting financial systems with C#, .NET, Angular, and SQL Server.',
+      achievements: [
+        'Built and supported business-critical financial systems using C#, .NET Core, Angular, TypeScript, HTML, CSS, SQL Server, Entity Framework, LINQ, and Azure, supporting millions of dollars in daily transaction activity and thousands of internal users.',
+        'Modernized legacy services and batch applications from .NET Framework 4.8 and .NET 8 environments to .NET 10, resolving compatibility and security issues while migrating critical workloads and microservices without disrupting existing business processes.',
+        'Designed an event-driven Kafka and Azure Blob ingestion workflow that deserialized financial messages into SQL staging tables and enforced processing-order guarantees to protect downstream data integrity.',
+        'Refactored and expanded Playwright automation with HyperExecute and Allure reporting, adding secure credential handling, trace diagnostics, and reusable test patterns to expand regression coverage and make failures easier to diagnose before release.',
+        'Supported application deployment and integration across Azure AKS and OpenShift OCP, resolving Helm, Vault, certificate, and environment issues with kubectl and Azure Cloud Shell to unblock UAT and integration testing and maintain release readiness.',
+        'Implemented Liquibase changelogs with rerunnable SQL deployment scripts and rollback packages across Dev and UAT, standardizing database releases and reducing risk from manual or inconsistent schema changes.',
+      ],
+    },
+    {
+      start: 'May 2023',
+      end: 'August 2023',
+      title: 'Software Engineer (Intern)',
+      organization: 'Cigna Healthcare',
+      location: 'Austin, Texas',
+      summary: 'Internship on pharmacy applications.',
+      achievements: [
+        'Delivered micro-frontend, API, and cloud improvements across five pharmacy applications using React, Java, JavaScript, SQL, AWS, and Agile delivery practices.',
+      ],
+    },
+    {
+      start: 'May 2022',
+      end: 'August 2022',
+      title: 'AI Engineer (Intern)',
+      organization: 'Cigna Healthcare',
+      location: 'Bloomfield, Connecticut',
+      summary: 'Internship on an IT support chatbot.',
+      achievements: [
+        'Developed a Kore.ai chatbot that automated Tier-1 IT support and reduced average response time by 50%, then used SmartAssist workflow analytics to improve chatbot accuracy by 15%.',
+      ],
+    },
+    {
+      start: 'May 2021',
+      end: 'January 2022',
+      title: 'Software Engineer (Intern)',
+      organization: 'Apex Analytix',
+      location: 'Greensboro, North Carolina',
+      summary: 'Internship on full-stack enterprise applications.',
+      achievements: [
+        'Designed, developed, and maintained full-stack enterprise applications using C#, .NET Core, .NET Framework, ASP.NET MVC, SQL, Entity Framework, WPF, and WinForms for internal and customer-facing workflows.',
+      ],
+    },
+    {
+      start: 'January 2021',
+      end: 'May 2021',
+      title: 'Software Engineer (Intern)',
+      organization: 'Marathon Petroleum Corp.',
+      location: 'Findlay, Ohio',
+      summary: 'Internship on enterprise applications for logistics and operations.',
+      achievements: [
+        'Developed C# and .NET Core enterprise applications and SQL Server data workflows supporting logistics and operational teams in an Agile development environment.',
+      ],
     },
   ] satisfies TimelineItem[],
   education: [
     {
       start: null,
-      end: null,
+      end: 'May 2024',
       title: 'Bachelor of Science in Computer Science',
       organization: publicIdentity.school,
       location: publicIdentity.schoolLocation,

@@ -20,6 +20,8 @@ const fields = {
     'repository',
     'demo',
     'featured',
+    'cover',
+    'coverAlt',
     'slug',
   ],
   experiments: ['title', 'description', 'category', 'status', 'related', 'slug', 'simulation'],
@@ -193,6 +195,15 @@ export function validateDocument(kind, data, file) {
     }
     if (data.featured !== undefined && typeof data.featured !== 'boolean') {
       errors.push('featured must be true or false.');
+    }
+    if (data.cover !== undefined && (typeof data.cover !== 'string' || !data.cover.startsWith('/'))) {
+      errors.push('cover must be a site path starting with /.');
+    }
+    if (data.cover !== undefined && (typeof data.coverAlt !== 'string' || data.coverAlt.trim() === '')) {
+      errors.push('coverAlt is required when cover is set.');
+    }
+    if (data.cover === undefined && data.coverAlt !== undefined) {
+      errors.push('coverAlt requires cover.');
     }
   }
 

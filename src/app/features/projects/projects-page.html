@@ -70,7 +70,11 @@
       <ol class="mt-4 grid gap-5">
         @for (project of filtered(); track project.slug) {
           <li class="panel grid overflow-hidden md:grid-cols-[minmax(14rem,0.8fr)_minmax(0,1.2fr)]">
-            <app-project-cover class="min-h-48" [category]="project.category ?? 'Project'" />
+            <app-project-visual
+              [cover]="project.cover"
+              [alt]="project.coverAlt ?? ''"
+              [category]="project.category ?? 'Project'"
+            />
             <div class="p-6">
               <p class="text-sm text-ink-soft">
                 <span class="status-dot" aria-hidden="true"></span>{{ statusLabels[project.status] }}

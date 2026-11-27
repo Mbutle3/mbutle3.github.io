@@ -110,6 +110,11 @@
         <a class="quiet-link" [href]="site.github" rel="me noopener noreferrer">GitHub</a>
       </li>
       <li><a routerLink="/resume" class="quiet-link">Résumé</a></li>
+      @if (site.resumePdf) {
+        <li>
+          <a class="quiet-link" [href]="site.resumePdf" rel="noopener noreferrer">Résumé PDF</a>
+        </li>
+      }
     </ul>
   </div>
 </footer>

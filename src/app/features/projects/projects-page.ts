@@ -4,12 +4,12 @@ import { projects } from '../../../content/registry';
 import { projectStatusLabels } from '../../../content/models';
 import { EmptyState } from '../../shared/ui/empty-state';
 import { SectionPage } from '../../shared/ui/section-page';
-import { ProjectCover } from '../../shared/visual/project-cover';
+import { ProjectVisual } from '../../shared/visual/project-visual';
 import { filterProjects, projectFilterOptions } from './project-filter';
 
 @Component({
   selector: 'app-projects-page',
-  imports: [SectionPage, EmptyState, RouterLink, ProjectCover],
+  imports: [SectionPage, EmptyState, RouterLink, ProjectVisual],
   templateUrl: './projects-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -27,7 +27,7 @@ export class ProjectsPage {
       technology: this.technology(),
       category: this.category(),
       status: this.status(),
-    }),
+    }).slice().sort((a, b) => Number(b.featured === true) - Number(a.featured === true)),
   );
 
   protected onQuery(event: Event): void {

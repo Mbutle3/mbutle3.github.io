@@ -12,20 +12,58 @@ export const notes: readonly NoteDocument[] = [];
 
 export const projects: readonly ProjectDocument[] = [
   {
-    "title": "Constantime",
-    "description": "A software platform in development for practicing data structures and algorithms through structured practice, progress tracking, spaced repetition, and algorithm recognition.",
-    "status": "in-progress",
-    "category": "Educational Software",
+    "title": "CLOO",
+    "description": "A tech-jargon translator that explains job postings, errors, interview questions, and terms in plain English, then translates them.",
+    "status": "live",
+    "category": "Application",
     "stack": [
       "React",
-      "TypeScript",
       "Vite",
+      "Node.js",
+      "Express",
+      "Google Gemini API"
+    ],
+    "demo": "https://cloo-tkwb.onrender.com/",
+    "featured": false,
+    "cover": "/images/cloo/landing.webp",
+    "coverAlt": "Public CLOO homepage. The headline introduces plain-English explanations, beside a sample job posting with highlighted technical terms.",
+    "slug": "cloo"
+  },
+  {
+    "title": "Constantime",
+    "description": "A study workflow companion for timed practice, session logs, and streaks. It is live at constantime.net and it is not a coding judge.",
+    "status": "live",
+    "category": "Educational Software",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
       "Tailwind CSS",
       "IndexedDB",
-      "Supabase"
+      "Supabase",
+      "PostgreSQL"
     ],
+    "demo": "https://constantime.net/",
     "featured": true,
+    "cover": "/images/constantime/landing.webp",
+    "coverAlt": "Public Constantime homepage. The headline sits beside a panel the page labels Dashboard preview, with a focus timer and a question queue.",
     "slug": "constantime"
+  },
+  {
+    "title": "Taskology",
+    "description": "An AI-assisted engineering ticketing product described on the résumé. The published address did not open during this update.",
+    "status": "completed",
+    "category": "Application",
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "FastAPI",
+      "Supabase",
+      "PostgreSQL",
+      "Stripe"
+    ],
+    "featured": false,
+    "slug": "taskology"
   }
 ];
 

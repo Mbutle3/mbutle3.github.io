@@ -15,6 +15,7 @@ export type ExperimentStatus = (typeof experimentStatuses)[number];
 export const projectStatusLabels: Record<string, string> = {
   idea: 'Idea',
   'in-progress': 'In progress',
+  live: 'Live',
   completed: 'Completed',
   archived: 'Archived',
 };
@@ -47,6 +48,8 @@ export interface ProjectDocument {
   repository?: string;
   demo?: string;
   featured?: boolean;
+  cover?: string;
+  coverAlt?: string;
 }
 
 export interface ExperimentDocument {

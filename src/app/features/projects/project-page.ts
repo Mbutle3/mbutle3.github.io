@@ -2,19 +2,28 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { projectBodies } from '../../../content/project-bodies.generated';
 import { projectStatusLabels } from '../../../content/models';
 import { renderMarkdown } from '../../core/content/markdown';
-import { ProjectCover } from '../../shared/visual/project-cover';
+import { ProjectVisual } from '../../shared/visual/project-visual';
+import { marksForStack, TechMark } from '../../shared/visual/tech-mark';
 import { NotFoundPage } from '../not-found/not-found-page';
 import { projectBySlug } from './project-route';
 
 @Component({
   selector: 'app-project-page',
-  imports: [NotFoundPage, ProjectCover],
+  imports: [NotFoundPage, ProjectVisual, TechMark],
   templateUrl: './project-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectPage {
   readonly slug = input<string>();
   protected readonly statusLabels = projectStatusLabels;
+  protected stackMarks(stack: readonly string[]) {
+    return marksForStack(stack);
+  }
+
+  protected unlabeledStack(stack: readonly string[]): string[] {
+    const named = new Set(this.stackMarks(stack).map((mark) => mark.name));
+    return stack.filter((name) => !named.has(name));
+  }
   protected readonly project = computed(() => projectBySlug(this.slug()));
   protected readonly bodyHtml = computed(() => {
     const project = this.project();

@@ -13,6 +13,10 @@
     <p class="mt-4 max-w-2xl leading-relaxed text-ink-soft">{{ paragraph }}</p>
   }
 
+  <div id="resume-actions" class="mt-6">
+    <app-resume-actions />
+  </div>
+
   <figure class="panel mt-8 max-w-2xl px-6 py-5">
     <blockquote class="font-display text-xl tracking-tight">{{ site.tagline }}</blockquote>
     <figcaption class="mt-2 text-sm text-ink-soft">{{ site.secondaryTagline }}</figcaption>
@@ -51,16 +55,24 @@
   <section class="mt-12" aria-labelledby="tools-heading">
     <h2 id="tools-heading" class="font-display text-2xl font-medium tracking-tight">Tools</h2>
     <p class="mt-3 max-w-2xl text-sm text-ink-soft">
-      A short set of recognizable marks. The full grouping, including what is professional work versus exposure or study, is below.
+      Professional tools and personal-project tools are separate. The full grouping is below.
     </p>
-    <ul class="mt-5 flex flex-wrap gap-3">
-      @for (mark of marks; track mark.name) {
-        <li class="badge gap-2 py-1.5 pr-3 pl-2">
-          <app-tech-mark [mark]="mark" />
-          <span class="text-sm text-ink" [class.sr-only]="mark.wordmark">{{ mark.name }}</span>
-        </li>
+    <div class="mt-5 grid gap-4">
+      @for (group of technologyGroups; track group.title) {
+        <section class="panel p-5">
+          <h3 class="font-display text-lg font-medium tracking-tight">{{ group.title }}</h3>
+          <p class="mt-2 text-sm text-ink-soft">{{ group.note }}</p>
+          <ul class="mt-4 flex flex-wrap gap-3">
+            @for (mark of group.marks; track mark.name) {
+              <li class="badge gap-2 py-1.5 pr-3 pl-2">
+                <app-tech-mark [mark]="mark" />
+                <span class="text-sm text-ink" [class.sr-only]="mark.wordmark">{{ mark.name }}</span>
+              </li>
+            }
+          </ul>
+        </section>
       }
-    </ul>
+    </div>
   </section>
 
   @if (groups.length > 0) {

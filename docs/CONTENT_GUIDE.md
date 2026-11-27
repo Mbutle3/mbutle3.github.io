@@ -16,8 +16,25 @@ Quote a value that contains a colon. The filename is the slug, and it must be lo
 
 Edit `src/config/site.json` for the name, role, headline, lead, focus, location, introduction, GitHub, LinkedIn, email, résumé PDF, and optional headshot. `src/config/site.config.ts` re-exports that file and holds the theme storage key. See [the personalization guide](PERSONALIZATION_GUIDE.md) for the full field list.
 
-- `linkedin` and `email` are `null` until you set them. The contact page omits a row that is still null.
-- `resumePdf` is a site path such as `documents/resume.pdf`. Put the file in `public/documents/` and set the field. Until then, the résumé page has no download link. The print button uses the browser print dialog.
+- `linkedin` and `email` are published when set. Leave either as `null` to hide that row.
+- `resumePdf` is the original PDF. This site uses the existing file at `https://mbutle3.github.io/Resume/Resume.pdf` and does not keep a second copy.
+- `resumeSite` is the separate résumé website at `https://mbutle3.github.io/Resume/`. Do not replace that project. The Engineering Lab page at `/resume` is the native page.
+
+## Refreshing professional content
+
+Edit the local files, review them, then run `npm run content`. `npm start`, `npm test`, and `npm run build` run that generator first. The generator does not fetch the résumé site, Constantime, or any other external page. Nothing is published from an external site until it is copied into these files and reviewed.
+
+After a résumé change:
+
+1. Read the current PDF at `https://mbutle3.github.io/Resume/Resume.pdf`.
+2. Update titles, dates, and bullets in `src/config/profile.ts`. Use `current: true` for the present role. A graduation date with no start date is an `end` value only.
+3. Update the summary, links, and focus in `src/config/site.json`.
+4. Add a certification in `src/config/profile-identity.ts` only when it has been earned. Leave `year` null when the résumé does not give one.
+5. Add a personal project as `src/content/projects/<slug>.md`. Set `demo` only when the URL opens. Do not link a private repository.
+6. For Constantime, re-read the repository README and `docs/ARCHITECTURE.md`, then the public site. Move a feature between the available and planned sections only when the documentation does. Replace screenshots in `public/images/constantime/` with new captures of public pages. Do not capture a signed-in account.
+7. Run `npm run content`, then the test and production build.
+
+Do not add a phone number, street address, compensation, or GPA.
 
 Edit `src/config/profile.ts` for competencies, interests, employment, education, certifications, and objectives.
 
@@ -113,7 +130,9 @@ What was chosen, and why.
 What that choice costs.
 ```
 
-`status` is `idea`, `in-progress`, `completed`, or `archived`. `category`, when present, is `Application`, `Library`, `Service`, `Tooling`, or `Research`. `repository` and `demo`, when present, must be `http` or `https` URLs. Leave them out until the URLs are real. Set `featured` to `true` only when the write-up should appear on the home page and the résumé.
+`status` is `idea`, `in-progress`, `live`, `completed`, or `archived`. `category`, when present, is `Application`, `Library`, `Service`, `Tooling`, `Educational Software`, or `Research`. `repository` and `demo`, when present, must be `http` or `https` URLs. Leave `repository` out for a private repository. Leave `demo` out until the URL opens. Set `featured` to `true` only for the home-page showcase. The résumé lists every published project.
+
+`cover` is an optional site path such as `/images/constantime/landing.webp`. `coverAlt` is required with it and must describe the actual screen. Screenshots live in `public/images/<slug>/`.
 
 The directory filters by the title and description, the stack, the category, and the status. The page is prerendered at `/projects/<slug>`. The body is rendered as headings, lists, links, code, and images. The page title is the `h1`; start the body at `##`. A screenshot is an image with a description:
 
@@ -121,7 +140,7 @@ The directory filters by the title and description, the stack, the category, and
 ![Short description of the screen](/images/constantime/screen.png)
 ```
 
-Put the file in `public/images/`. Do not invent metrics or architecture. Constantime can be added this way when the description is true.
+Put the file in `public/images/<slug>/`. Do not invent metrics or architecture. Constantime is `src/content/projects/constantime.md`. It is featured, live, and linked to `https://constantime.net/`. It does not link to the private repository.
 
 `fixtures/content/` is a local prerender check. It is loaded only when `INCLUDE_FIXTURES=1`. Do not publish those records.
 

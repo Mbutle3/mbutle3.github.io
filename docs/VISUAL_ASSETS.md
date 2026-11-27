@@ -9,7 +9,9 @@ Original drawings, a small set of technology marks, and photographs you have the
 | Header monogram | The letters MB in a blue tile. Decorative. The link text is Engineering Lab. |
 | `public/favicon.svg` | The same monogram. |
 | `public/og.svg` | Share image: name, headline, and the Engineering Lab wordmark. Some networks ignore SVG. Replace it with a PNG of the same composition if a platform requires one. |
-| `app-project-cover` | Abstract cover when a project has no screenshot. Educational software uses a schedule-and-ring drawing. Other categories use layered planes. |
+| `app-project-cover` | Abstract cover when a project has no `cover` image. Educational software uses a schedule-and-ring drawing. Other categories use layered planes. |
+| `public/images/constantime/` | Public Constantime homepage captures and `logo.svg`. Sample times in those captures belong to the marketing page, not measured usage. |
+| `public/images/cloo/` | Public CLOO homepage capture. |
 | `public/icons/` | Technology marks used by `app-tech-mark`. |
 
 The home snapshot is typeset facts (role, education, focus) on a static grid. It is not a diagram of a system.
@@ -21,7 +23,8 @@ The marks name tools used in professional work or study. They do not imply spons
 | Mark | Source | License noted by the source |
 | --- | --- | --- |
 | .NET, TypeScript, Python, Docker, Kubernetes, Terraform | [Simple Icons](https://simpleicons.org) 16.38.1 | .NET is CC0-1.0. The others had no separate license field in that release. Simple Icons itself is CC0-1.0 and asks users to check brand guidelines. |
-| Angular, GitHub | Simple Icons paths, drawn with `currentColor` so they stay visible in both themes | Angular is CC BY 4.0. GitHub had no separate license field. |
+| React, Supabase, PostgreSQL | Simple Icons 16.38.1 | CC0-1.0, with the brand fills kept so the marks stay recognizable. |
+| Next.js, Angular, GitHub | Simple Icons paths, drawn with `currentColor` so they stay visible in both themes | Angular is CC BY 4.0. Next.js and GitHub had no separate license field. |
 | C#, Azure | [Devicon](https://github.com/devicons/devicon) 2.16.0 | MIT. Current Simple Icons does not ship these two marks. |
 
 Angular icon by Simple Icons, licensed under CC BY 4.0. Brand names and logos remain the property of their owners.

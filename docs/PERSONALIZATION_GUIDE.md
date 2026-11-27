@@ -18,8 +18,9 @@ Edit `src/config/site.json`.
 | `introduction` | Résumé summary. |
 | `description` | Default meta description. |
 | `location` | City, state, and country. No street address. |
-| `github`, `linkedin`, `email` | Contact links. Leave `linkedin` or `email` as `null` to hide that row. |
-| `resumePdf` | Site path such as `documents/resume.pdf`. Put the file in `public/documents/`. `null` hides the download link. |
+| `github`, `linkedin`, `email` | Contact links. Leave `linkedin` or `email` as `null` to hide that row. The published email is the address on the résumé PDF. |
+| `resumePdf` | Original PDF URL. This site points at `https://mbutle3.github.io/Resume/Resume.pdf` and does not store a second copy. |
+| `resumeSite` | The separate résumé website, `https://mbutle3.github.io/Resume/`. Leave the `/Resume/` project in place. |
 | `headshot` | `null`, or `{ "src": "images/headshot.jpg", "alt": "Michael Butler", "width": 800, "height": 800 }`. Put the image in `public/images/`. The about page shows it, and it becomes the share image. |
 
 `src/config/site.config.ts` re-exports this file. Do not copy the same strings into components.
@@ -28,8 +29,8 @@ Edit `src/config/site.json`.
 
 Edit `src/config/profile.ts`. The employer, school, and earned certifications used in structured data also live in `src/config/profile-identity.ts`, and the profile records reference that file so the name is not copied into the page shell.
 
-- `employment` is the career timeline. `current: true` marks the present role and displays Present when no start date is set. Leave `start` and `end` as `null` until the dates are verified. `achievements` is optional; add bullets only from a résumé you are willing to publish.
-- `experienceNote` is the shared description of the kind of work. It is not a list of measured accomplishments.
+- `employment` is the career timeline, newest first. `current: true` with a start date displays `Start–Present`. An end date with no start displays the end date, which is how the May 2024 graduation is recorded. `achievements` are résumé bullets only.
+- `experienceNote` says where the timeline came from. It is not a place for extra metrics.
 - `education` uses the same timeline shape. `location` is the campus city. Do not add a GPA.
 - `certifications` supports `year`, `url`, and `expires`. Leave any of them `null` to hide that part. Do not list a certification you have not earned.
 - `objectives` is the professional-development list.
@@ -42,7 +43,11 @@ Edit `src/config/profile.ts`. The employer, school, and earned certifications us
 
 Copy `src/content/templates/project.md` to `src/content/projects/<slug>.md`.
 
-Constantime is `src/content/projects/constantime.md`. It is marked in development and featured. Add `repository`, `demo`, screenshots, and architecture only when they are real. Set `featured` to `false` to remove it from the home page and the résumé.
+Constantime is `src/content/projects/constantime.md`. It is featured and marked live. `demo` is `https://constantime.net/`. Do not add `repository` while that source is private. Set `featured` to `false` to remove it from the home showcase. The résumé still lists every published project.
+
+Replace `public/images/constantime/` when the public pages change. Authenticated product screens are not part of this repository until you supply them. CLOO and Taskology are separate project files. Taskology has no `demo` until `https://taskology.tools/` opens.
+
+To refresh after a résumé or product change, edit these files and run `npm run content`. That command does not download external sites.
 
 Technology lists and status belong in the frontmatter of that file.
 

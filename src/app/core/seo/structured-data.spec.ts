@@ -14,11 +14,14 @@ describe('structuredData', () => {
     expect(payload).toContain('AZ-900');
     expect(payload).toContain('https://mbutle3.github.io/');
     expect(payload).toContain('https://github.com/Mbutle3');
+    expect(payload).toContain('https://www.linkedin.com/in/mbutle3/');
+    expect(payload).toContain('Constantime');
+    expect(payload).toContain('https://constantime.net/');
     expect(payload).toContain('Charlotte');
   });
 
-  it('omits contact fields and private details that are not published', () => {
-    expect(payload).not.toContain('email');
+  it('omits private details that are not published', () => {
+    expect(payload).toContain(site.email ?? '');
     expect(payload).not.toContain('telephone');
     expect(payload).not.toContain('streetAddress');
     expect(payload.toLowerCase()).not.toContain('gpa');

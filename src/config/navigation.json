@@ -3,21 +3,21 @@
     "path": "/",
     "label": "Home",
     "title": "Home",
-    "description": "Michael Butler is a software engineer in Charlotte, North Carolina. Engineering Lab documents his work in backend systems, computer science, and applied software.",
+    "description": "Michael Butler is a software engineer at Wells Fargo in Charlotte, North Carolina. Engineering Lab documents his professional work and personal software, including Constantime.",
     "primary": true
   },
   {
     "path": "/about",
     "label": "About",
     "title": "About",
-    "description": "Biography, Wells Fargo experience, computer science degree, and current technical study for Michael Butler.",
+    "description": "Biography, Wells Fargo experience since July 2024, the North Carolina A&T computer science degree, and current technical study.",
     "primary": true
   },
   {
     "path": "/projects",
     "label": "Projects",
     "title": "Projects",
-    "description": "Software project case studies by Michael Butler, including work that is still in development.",
+    "description": "Software project case studies by Michael Butler, including Constantime.",
     "primary": true
   },
   {
@@ -45,14 +45,14 @@
     "path": "/resume",
     "label": "Résumé",
     "title": "Résumé",
-    "description": "Résumé for Michael Butler, software engineer in Charlotte: experience, education, certification, and technical background.",
+    "description": "Résumé for Michael Butler, software engineer at Wells Fargo: experience, education, certification, and technical background.",
     "primary": true
   },
   {
     "path": "/contact",
     "label": "Contact",
     "title": "Contact",
-    "description": "GitHub and résumé for Michael Butler, a software engineer in Charlotte, North Carolina.",
+    "description": "GitHub, LinkedIn, email, and résumé for Michael Butler, a software engineer in Charlotte, North Carolina.",
     "primary": false
   }
 ]

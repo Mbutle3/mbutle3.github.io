@@ -1,7 +1,12 @@
 @if (project(); as project) {
   <article>
     <header>
-      <app-project-cover class="overflow-hidden rounded-[14px] border border-line" [category]="project.category ?? 'Project'" />
+      <app-project-visual
+        [cover]="project.cover"
+        [alt]="project.coverAlt ?? ''"
+        [category]="project.category ?? 'Project'"
+        [eager]="true"
+      />
       <p class="mt-6 text-sm font-medium text-accent">Case study</p>
       <h1 class="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-5xl">
         {{ project.title }}
@@ -13,28 +18,47 @@
           <span> · {{ project.category }}</span>
         }
       </p>
-      <ul class="mt-4 flex flex-wrap gap-2">
-        @for (tool of project.stack; track tool) {
-          <li class="badge">{{ tool }}</li>
+      @if (stackMarks(project.stack); as marks) {
+        @if (marks.length > 0) {
+          <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-3" [attr.aria-label]="project.title + ' technologies'">
+            @for (mark of marks; track mark.name) {
+              <li class="flex items-center gap-2.5">
+                <app-tech-mark [mark]="mark" />
+                <span class="text-sm" [class.sr-only]="mark.wordmark">{{ mark.name }}</span>
+              </li>
+            }
+          </ul>
         }
-      </ul>
-      @if (project.repository || project.demo) {
+      }
+      @if (unlabeledStack(project.stack); as rest) {
+        @if (rest.length > 0) {
+                <ul class="stack-rest mt-4 flex flex-wrap gap-2">
+            @for (tool of rest; track tool) {
+              <li class="badge">{{ tool }}</li>
+            }
+          </ul>
+        }
+      }
+      @if (project.demo || project.repository) {
         <ul class="mt-6 flex flex-wrap gap-3">
+          @if (project.demo) {
+            <li>
+              <a class="btn btn-primary" [href]="project.demo" rel="noopener noreferrer">Visit {{ project.title }}</a>
+            </li>
+            <li>
+              <a class="btn btn-secondary" [href]="project.demo" rel="noopener noreferrer">Open live application</a>
+            </li>
+          }
           @if (project.repository) {
             <li>
               <a class="btn btn-secondary" [href]="project.repository" rel="noopener noreferrer">Repository</a>
-            </li>
-          }
-          @if (project.demo) {
-            <li>
-              <a class="btn btn-secondary" [href]="project.demo" rel="noopener noreferrer">Live demo</a>
             </li>
           }
         </ul>
       }
     </header>
     @if (bodyHtml()) {
-      <div class="markdown mt-10 max-w-2xl" [innerHTML]="bodyHtml()"></div>
+      <div class="markdown mt-10 max-w-4xl" [innerHTML]="bodyHtml()"></div>
     }
   </article>
 } @else {
