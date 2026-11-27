@@ -4,7 +4,16 @@ import { formatSpan, type TimelineItem } from '../../../config/profile';
 @Component({
   selector: 'app-timeline',
   template: `
-    <ol class="timeline divide-y divide-line border-y border-line">
+    <ol
+      class="timeline"
+      [class.divide-y]="true"
+      [class.divide-line]="true"
+      [class.border-y]="!framed()"
+      [class.border-line]="!framed()"
+      [class.panel]="framed()"
+      [class.px-5]="framed()"
+      [class.py-1]="framed()"
+    >
       @for (item of items(); track item.organization + item.title) {
         <li class="resume-entry py-5">
           <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
@@ -37,5 +46,6 @@ import { formatSpan, type TimelineItem } from '../../../config/profile';
 })
 export class Timeline {
   readonly items = input.required<readonly TimelineItem[]>();
+  readonly framed = input(false);
   protected readonly formatSpan = formatSpan;
 }

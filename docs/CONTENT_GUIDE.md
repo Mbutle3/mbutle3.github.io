@@ -14,7 +14,7 @@ Quote a value that contains a colon. The filename is the slug, and it must be lo
 
 ## Professional profile
 
-Edit `src/config/site.json` for the name, role, headline, location, introduction, GitHub, LinkedIn, email, résumé PDF, and optional headshot. `src/config/site.config.ts` re-exports that file and holds the theme storage key. See [the personalization guide](PERSONALIZATION_GUIDE.md) for the full field list.
+Edit `src/config/site.json` for the name, role, headline, lead, focus, location, introduction, GitHub, LinkedIn, email, résumé PDF, and optional headshot. `src/config/site.config.ts` re-exports that file and holds the theme storage key. See [the personalization guide](PERSONALIZATION_GUIDE.md) for the full field list.
 
 - `linkedin` and `email` are `null` until you set them. The contact page omits a row that is still null.
 - `resumePdf` is a site path such as `documents/resume.pdf`. Put the file in `public/documents/` and set the field. Until then, the résumé page has no download link. The print button uses the browser print dialog.

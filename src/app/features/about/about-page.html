@@ -1,7 +1,7 @@
 <app-section-page eyebrow="Profile" title="About" [summary]="lead">
   @if (site.headshot; as photo) {
     <img
-      class="mb-10 border border-line"
+      class="mb-10 rounded-[14px] border border-line"
       [ngSrc]="photo.src"
       [width]="photo.width"
       [height]="photo.height"
@@ -13,11 +13,16 @@
     <p class="mt-4 max-w-2xl leading-relaxed text-ink-soft">{{ paragraph }}</p>
   }
 
+  <figure class="panel mt-8 max-w-2xl px-6 py-5">
+    <blockquote class="font-display text-xl tracking-tight">{{ site.tagline }}</blockquote>
+    <figcaption class="mt-2 text-sm text-ink-soft">{{ site.secondaryTagline }}</figcaption>
+  </figure>
+
   @if (employment.length > 0) {
     <section class="mt-12" aria-labelledby="experience-heading">
-      <h2 id="experience-heading" class="text-lg font-medium tracking-tight">Experience</h2>
+      <h2 id="experience-heading" class="font-display text-2xl font-medium tracking-tight">Experience</h2>
       <div class="mt-4">
-        <app-timeline [items]="employment" />
+        <app-timeline [items]="employment" [framed]="true" />
       </div>
       @if (experienceNote) {
         <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">{{ experienceNote }}</p>
@@ -27,43 +32,57 @@
 
   @if (education.length > 0) {
     <section class="mt-12" aria-labelledby="education-heading">
-      <h2 id="education-heading" class="text-lg font-medium tracking-tight">Education</h2>
+      <h2 id="education-heading" class="font-display text-2xl font-medium tracking-tight">Education</h2>
       <div class="mt-4">
-        <app-timeline [items]="education" />
+        <app-timeline [items]="education" [framed]="true" />
       </div>
     </section>
   }
 
   @if (certifications.length > 0) {
     <section class="mt-12" aria-labelledby="certifications-heading">
-      <h2 id="certifications-heading" class="text-lg font-medium tracking-tight">Certifications</h2>
-      <div class="mt-4">
+      <h2 id="certifications-heading" class="font-display text-2xl font-medium tracking-tight">Certifications</h2>
+      <div class="panel mt-4 px-5">
         <app-credential-list [items]="certifications" />
       </div>
     </section>
   }
 
+  <section class="mt-12" aria-labelledby="tools-heading">
+    <h2 id="tools-heading" class="font-display text-2xl font-medium tracking-tight">Tools</h2>
+    <p class="mt-3 max-w-2xl text-sm text-ink-soft">
+      A short set of recognizable marks. The full grouping, including what is professional work versus exposure or study, is below.
+    </p>
+    <ul class="mt-5 flex flex-wrap gap-3">
+      @for (mark of marks; track mark.name) {
+        <li class="badge gap-2 py-1.5 pr-3 pl-2">
+          <app-tech-mark [mark]="mark" />
+          <span class="text-sm text-ink" [class.sr-only]="mark.wordmark">{{ mark.name }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
   @if (groups.length > 0) {
     <section class="mt-12" aria-labelledby="competencies-heading">
-      <h2 id="competencies-heading" class="text-lg font-medium tracking-tight">Technical competencies</h2>
+      <h2 id="competencies-heading" class="font-display text-2xl font-medium tracking-tight">
+        Technical competencies
+      </h2>
       <p class="mt-3 max-w-2xl text-sm text-ink-soft">
         Grouped by discipline. A label under each group says whether it comes from professional work, exposure, or study. Nothing here is a proficiency score.
       </p>
-      <div class="mt-6 grid gap-8 sm:grid-cols-2">
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
         @for (group of groups; track group.group) {
-          <section [attr.aria-labelledby]="headingId(group.group)">
-            <h3
-              [id]="headingId(group.group)"
-              class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase"
-            >
+          <section class="panel p-5" [attr.aria-labelledby]="headingId(group.group)">
+            <h3 [id]="headingId(group.group)" class="font-display text-lg font-medium tracking-tight">
               {{ group.group }}
             </h3>
             @if (group.note) {
-              <p class="mt-2 text-xs text-ink-faint">{{ group.note }}</p>
+              <p class="mt-2 text-sm text-ink-soft">{{ group.note }}</p>
             }
-            <ul class="mt-3 divide-y divide-line border-y border-line">
+            <ul class="mt-3 flex flex-wrap gap-2">
               @for (name of group.names; track name) {
-                <li class="py-2.5 text-sm">{{ name }}</li>
+                <li class="badge">{{ name }}</li>
               }
             </ul>
           </section>
@@ -74,17 +93,19 @@
 
   @if (exploration.length > 0) {
     <section class="mt-12" aria-labelledby="exploration-heading">
-      <h2 id="exploration-heading" class="text-lg font-medium tracking-tight">Current exploration</h2>
+      <h2 id="exploration-heading" class="font-display text-2xl font-medium tracking-tight">Current exploration</h2>
       <p class="mt-3 max-w-2xl text-sm text-ink-soft">
         Ongoing study. These are not professional specializations or formal research appointments.
       </p>
-      <div class="mt-6 grid gap-8">
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
         @for (area of exploration; track area.title) {
-          <section [attr.aria-labelledby]="areaId(area.title)">
-            <h3 [id]="areaId(area.title)" class="text-base font-medium">{{ area.title }}</h3>
-            <ul class="mt-3 divide-y divide-line border-y border-line">
+          <section class="panel p-5" [attr.aria-labelledby]="areaId(area.title)">
+            <h3 [id]="areaId(area.title)" class="font-display text-lg font-medium tracking-tight">
+              {{ area.title }}
+            </h3>
+            <ul class="mt-3 flex flex-wrap gap-2">
               @for (topic of area.topics; track topic) {
-                <li class="py-2.5 text-sm">{{ topic }}</li>
+                <li class="badge">{{ topic }}</li>
               }
             </ul>
           </section>
@@ -93,9 +114,27 @@
     </section>
   }
 
+  @if (principles.length > 0) {
+    <section class="mt-12" aria-labelledby="philosophy-heading">
+      <h2 id="philosophy-heading" class="font-display text-2xl font-medium tracking-tight">
+        Engineering philosophy
+      </h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        @for (principle of principles; track principle.title) {
+          <article class="panel p-5">
+            <h3 class="font-display text-lg font-medium tracking-tight">{{ principle.title }}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-soft">{{ principle.summary }}</p>
+          </article>
+        }
+      </div>
+    </section>
+  }
+
   @if (objectives.length > 0) {
     <section class="mt-12" aria-labelledby="objectives-heading">
-      <h2 id="objectives-heading" class="text-lg font-medium tracking-tight">Professional development</h2>
+      <h2 id="objectives-heading" class="font-display text-2xl font-medium tracking-tight">
+        Professional development
+      </h2>
       <div class="mt-4">
         <app-index-list [items]="objectives" />
       </div>

@@ -63,17 +63,17 @@ When an external service is actually needed, call it from a function under `src/
 
 ## Performance budget
 
-Measured with `npm run build` on 27 November 2026, after personalization:
+Measured with `npm run build` on 27 November 2026, after the portfolio redesign:
 
 | | Raw | Estimated transfer |
 | --- | ---: | ---: |
-| Initial JavaScript and CSS | 358.22 kB | 97.95 kB |
+| Initial JavaScript and CSS | 365.76 kB | 99.43 kB |
 
-Phase 1 measured 337 kB raw / 92 kB estimated transfer. The warning budget remains 360 kB and the error budget remains 420 kB. Profile records stay in the lazy page bundles. Structured data reads the smaller identity record in `src/config/profile-identity.ts`.
+Phase 1 measured 337 kB raw / 92 kB estimated transfer. The shared stylesheet now includes the portfolio utilities, so the warning line in `angular.json` is 380 kB. The build fails above 420 kB raw. Those numbers are the Angular builder's uncompressed initial budget. They are not a Lighthouse score. Lighthouse is still outstanding; see the roadmap.
 
-`angular.json` warns above 360 kB raw and fails above 420 kB raw. Those numbers are the Angular builder's uncompressed initial budget. They are not a Lighthouse score. Lighthouse is still outstanding; see the roadmap.
+Profile records stay in the lazy page bundles. Structured data reads the smaller identity record in `src/config/profile-identity.ts`.
 
-Latin subsets of IBM Plex Sans (400, 500, 600) and IBM Plex Mono (400, 500) are self-hosted from the CSS bundle. No third-party font or analytics request is made.
+Latin subsets of Space Grotesk (500, 600), Inter (400, 500), and JetBrains Mono (400) are self-hosted. No third-party font or analytics request is made.
 
 ## Accessibility and SEO
 

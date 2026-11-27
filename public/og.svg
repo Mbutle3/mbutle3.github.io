@@ -1,17 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0e0e10"/>
-  <g fill="none" stroke="#2c2c31" stroke-width="1">
-    <path d="M80 430h180l120-180h180l120 90h160"/>
+  <rect width="1200" height="630" fill="#090D16"/>
+  <g fill="none" stroke="#253247" stroke-width="1">
+    <path d="M0 80h1200M0 160h1200M0 240h1200M0 320h1200M0 400h1200M0 480h1200M0 560h1200"/>
+    <path d="M80 0v630M160 0v630M240 0v630M320 0v630"/>
   </g>
-  <g fill="#9eb6ff">
-    <circle cx="80" cy="430" r="6"/>
-    <circle cx="260" cy="430" r="6"/>
-    <circle cx="380" cy="250" r="6"/>
-    <circle cx="560" cy="250" r="6"/>
-    <circle cx="680" cy="340" r="6"/>
-  </g>
-  <text x="80" y="160" fill="#9eb6ff" font-family="ui-monospace, monospace" font-size="28">MB</text>
-  <text x="80" y="230" fill="#f2f2f3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="64">Michael Butler</text>
-  <text x="80" y="290" fill="#b4b4bc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28">Software Engineer</text>
-  <text x="80" y="520" fill="#8d8d96" font-family="ui-monospace, monospace" font-size="22">Engineering Lab</text>
+  <rect x="80" y="150" width="72" height="72" rx="16" fill="#2563EB"/>
+  <text x="116" y="196" text-anchor="middle" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="600">MB</text>
+  <text x="80" y="300" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="68" font-weight="600">Michael Butler</text>
+  <text x="80" y="360" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32">Software engineer. Builder. Lifelong learner.</text>
+  <text x="80" y="500" fill="#60A5FA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24">Engineering Lab</text>
 </svg>

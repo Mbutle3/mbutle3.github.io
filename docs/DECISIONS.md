@@ -48,13 +48,15 @@ The generated manifest holds titles, descriptions, tags, and dates. Markdown bod
 
 **Trade-off:** adding a blog or lab detail route requires an indexing entry as well as the Angular route. A missing entry keeps the URL out of the sitemap instead of advertising a 404.
 
-## ADR 9 — Original marks, no borrowed brand logos
+## ADR 9 — Original marks, and a fixed set of technology icons
 
-**Status:** accepted, 27 November 2026
+**Status:** updated, 27 November 2026
 
-The monogram, favicon, share image, hero diagram, and project covers are original SVG. Technology names stay text. Employer and university logos are not used. GitHub statistics are not fetched, because a build-time request can fail and a missing response must not be replaced with invented activity.
+The first decision kept every technology as text so the site could not look sponsored. The portfolio redesign identifies the published stack with recognizable marks. Those SVGs are copied into `public/icons/` and drawn by `app-tech-mark`. The Simple Icons and Devicon packages are not application dependencies. Licenses and the no-endorsement line are in `docs/VISUAL_ASSETS.md`.
 
-**Trade-off:** repository languages and contribution counts are absent. The GitHub link remains. A share image is SVG, which some networks do not render; a PNG can replace `public/og.svg` later.
+Employer and university logos are still not used. GitHub statistics are still not fetched, because a build-time request can fail and a missing response must not be replaced with invented activity. The home page no longer uses a node diagram. Project covers stay original abstract drawings.
+
+**Trade-off:** repository languages and contribution counts are absent. The GitHub link remains. A share image is SVG, which some networks do not render; a PNG can replace `public/og.svg` later. Technology marks have to be checked when a brand guideline changes.
 
 ## ADR 8 — Deploy the artifact that passed verification
 
@@ -64,12 +66,12 @@ The verify job builds the site, runs the static smoke tests, and uploads `dist/e
 
 **Trade-off:** the deploy job depends on artifact retention and on hidden files such as `.nojekyll` surviving the upload. The verify job requests `actions: write`, and both upload steps set `include-hidden-files`.
 
-## ADR 6 — `@lucide/angular` and IBM Plex
+## ADR 6 — `@lucide/angular` and self-hosted type
 
-**Status:** accepted, 27 November 2026
+**Status:** updated, 27 November 2026
 
-`lucide-angular` is the legacy package. `@lucide/angular` 1.82 supplies tree-shaken standalone icon components and supports Angular 17 and later. Icons in the shell are Search, Sun, Moon, Menu, and X. Brand marks are text links.
+`lucide-angular` is the legacy package. `@lucide/angular` 1.82 supplies tree-shaken standalone icon components and supports Angular 17 and later. Icons in the shell are Search, Sun, Moon, Menu, and X.
 
-IBM Plex Sans and IBM Plex Mono are self-hosted through Fontsource, limited to the Latin subset and the weights the UI uses. They are a text face and a matching mono, which is what technical pages need.
+IBM Plex was the first type system. The portfolio redesign replaced it with Space Grotesk (display, 500 and 600), Inter (body, 400 and 500), and JetBrains Mono (code, 400). Fontsource serves the Latin subset only.
 
 **Trade-off:** five font files are part of the static output. They are still local, so the page does not wait on a third-party font host.

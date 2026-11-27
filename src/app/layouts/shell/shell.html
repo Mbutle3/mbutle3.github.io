@@ -2,16 +2,17 @@
 
 <app-command-palette #palette />
 
-<header class="no-print sticky top-0 z-40 border-b border-line bg-canvas relative">
-  <div class="mx-auto flex w-full max-w-6xl items-center gap-4 px-6 py-3">
-    <a routerLink="/" class="mr-auto flex items-center gap-3 leading-tight" (click)="closeMenu()">
-      <span class="font-mono text-sm tracking-wide text-accent" aria-hidden="true">MB</span>
-      <span>
-        <span class="block text-sm font-medium tracking-tight text-ink">{{ site.name }}</span>
-        <span class="block font-mono text-[0.65rem] tracking-[0.16em] text-ink-faint uppercase">
-          {{ site.siteName }}
-        </span>
-      </span>
+<header class="no-print sticky top-0 z-40 border-b border-line bg-canvas">
+  <div class="mx-auto flex w-full max-w-6xl items-center gap-2 px-5 py-3 sm:px-6">
+    <a routerLink="/" class="mr-auto flex min-w-0 items-center gap-2.5" (click)="closeMenu()">
+      <span
+        class="grid size-9 shrink-0 place-items-center rounded-[10px] bg-accent-fill text-[0.8rem] font-semibold tracking-tight text-white"
+        aria-hidden="true"
+        >MB</span
+      >
+      <span class="truncate font-display text-[0.95rem] font-medium tracking-tight text-ink">{{
+        site.siteName
+      }}</span>
     </a>
 
     <nav
@@ -19,8 +20,8 @@
       aria-label="Primary"
       [class]="
         menuOpen()
-          ? 'absolute inset-x-0 top-full flex flex-col gap-1 border-b border-line bg-canvas px-6 py-3 md:static md:flex-row md:items-center md:gap-5 md:border-0 md:bg-transparent md:px-0 md:py-0'
-          : 'hidden md:flex md:flex-row md:items-center md:gap-5'
+          ? 'absolute inset-x-0 top-full flex flex-col gap-1 border-b border-line bg-canvas px-4 py-3 lg:static lg:flex lg:flex-row lg:items-center lg:gap-0.5 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0'
+          : 'hidden lg:flex lg:flex-row lg:items-center lg:gap-0.5'
       "
     >
       @for (item of navigation; track item.path) {
@@ -29,7 +30,7 @@
           routerLinkActive="is-active"
           ariaCurrentWhenActive="page"
           [routerLinkActiveOptions]="{ exact: item.path === '/' }"
-          class="nav-link px-1 py-2 text-sm md:py-1"
+          class="nav-link px-3 py-2.5 text-base whitespace-nowrap lg:py-1.5 lg:text-sm"
           (click)="closeMenu()"
         >
           {{ item.label }}
@@ -37,14 +38,34 @@
       }
     </nav>
 
-    <button type="button" class="icon-button" aria-label="Search" aria-keyshortcuts="Control+K Meta+K" (click)="palette.openPalette()">
+    <button
+      type="button"
+      class="icon-button inline-flex"
+      aria-label="Search"
+      aria-keyshortcuts="Control+K Meta+K"
+      (click)="palette.openPalette()"
+    >
       <svg lucideSearch [size]="18" />
-      <span class="hidden font-mono text-[0.65rem] tracking-wide text-ink-faint lg:inline">Ctrl K</span>
+      <span class="hidden font-mono text-[0.65rem] text-ink-soft xl:inline">Ctrl K</span>
     </button>
+
+    <a
+      class="icon-button hidden xl:inline-flex"
+      [href]="site.github"
+      rel="me noopener noreferrer"
+      aria-label="GitHub"
+    >
+      <svg viewBox="0 0 24 24" class="size-[18px]" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+        />
+      </svg>
+    </a>
 
     <button
       type="button"
-      class="icon-button"
+      class="icon-button inline-flex"
       [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
       (click)="theme.toggle()"
     >
@@ -57,7 +78,7 @@
 
     <button
       type="button"
-      class="icon-button md:hidden"
+      class="icon-button inline-flex lg:hidden"
       [attr.aria-expanded]="menuOpen()"
       aria-controls="site-navigation"
       [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
@@ -74,19 +95,21 @@
 
 <app-breadcrumbs />
 
-<main id="main" tabindex="-1" class="mx-auto w-full max-w-6xl flex-1 px-6 py-12 outline-none md:py-16">
+<main id="main" tabindex="-1" class="mx-auto w-full max-w-6xl flex-1 px-5 py-8 outline-none sm:px-6 md:py-12">
   <router-outlet />
 </main>
 
 <footer class="no-print mt-auto border-t border-line">
-  <div class="mx-auto flex w-full max-w-6xl flex-col gap-3 px-6 py-8 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between">
+  <div
+    class="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-6"
+  >
     <p>© {{ year }} {{ site.name }}</p>
     <ul class="flex flex-wrap gap-x-5 gap-y-2">
-      <li><a routerLink="/contact" class="content-link">Contact</a></li>
+      <li><a routerLink="/contact" class="quiet-link">Contact</a></li>
       <li>
-        <a class="content-link" [href]="site.github" rel="me noopener noreferrer">GitHub</a>
+        <a class="quiet-link" [href]="site.github" rel="me noopener noreferrer">GitHub</a>
       </li>
-      <li><a routerLink="/resume" class="content-link">Résumé</a></li>
+      <li><a routerLink="/resume" class="quiet-link">Résumé</a></li>
     </ul>
   </div>
 </footer>

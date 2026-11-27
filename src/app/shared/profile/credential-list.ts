@@ -4,7 +4,7 @@ import type { Credential } from '../../../config/profile';
 @Component({
   selector: 'app-credential-list',
   template: `
-    <ul class="divide-y divide-line border-y border-line">
+    <ul class="divide-y divide-line">
       @for (item of items(); track item.name + item.issuer) {
         <li class="resume-entry flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between">
           <p class="text-sm">

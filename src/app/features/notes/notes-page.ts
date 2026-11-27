@@ -15,17 +15,22 @@ import { SectionPage } from '../../shared/ui/section-page';
       summary="Short references for concepts, patterns, language features, and lessons. These are notes, not essays."
     >
       @if (notes.length === 0) {
-        <app-empty-state label="No notes published" message="No notes have been published." />
+        <app-empty-state
+          label="No notes published"
+          message="Short references will be listed here after they are written."
+        />
       } @else {
-        <ol class="border-y border-line">
+        <ol class="grid gap-4">
           @for (note of notes; track note.slug) {
-            <li class="border-b border-line py-5 last:border-b-0">
+            <li class="panel p-5">
+              <p class="font-mono text-xs text-ink-soft">{{ note.topic }}</p>
               @if (href(note.slug); as path) {
-                <a [routerLink]="path" class="content-link">{{ note.title }}</a>
+                <h2 class="mt-2 font-display text-xl">
+                  <a [routerLink]="path" class="card-link">{{ note.title }}</a>
+                </h2>
               } @else {
-                <p>{{ note.title }}</p>
+                <h2 class="mt-2 font-display text-xl">{{ note.title }}</h2>
               }
-              <p class="mt-1 font-mono text-xs text-ink-faint">{{ note.topic }}</p>
               <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{{ note.description }}</p>
             </li>
           }

@@ -73,9 +73,15 @@ Employment dates, achievement bullets, LinkedIn, email, a headshot, and a résum
 
 ### Visual refinement
 
-Applied on 27 November 2026 without a framework change. The palette, monogram, hero diagram, project covers, timeline marks, and search result kinds are documented in `docs/DESIGN_SYSTEM.md` and `docs/VISUAL_ASSETS.md`.
+The first visual pass, later the same day, was replaced. It still read as a documentation site.
 
-Not added, on purpose: brand logos, employer logos, GitHub statistics, laboratory controls without a simulation, article math rendering, and committed screenshot binaries. Playwright checks overflow from 360px through 1440px. The production build stayed at 358.22 kB raw / 97.95 kB estimated transfer, under the 360 kB warning. Lighthouse was not run in this pass.
+### Portfolio redesign
+
+Applied on 27 November 2026 without a framework change. The home page, navigation, about page, projects, laboratory, blog, notes, contact, and résumé use the system in `docs/DESIGN_SYSTEM.md`. Technology marks and the decision to allow them are in `docs/VISUAL_ASSETS.md` and `docs/DECISIONS.md`.
+
+Reviewed in Playwright at 1440×900, 1920×1080, 768×1024, and 390×844, in dark and light, for home, about, résumé, projects, the laboratory, and the blog. The first capture showed a duplicated .NET wordmark and a hero card that repeated the introduction. Both were corrected and the pages were captured again. Screenshot files are local and are not committed.
+
+Not added, on purpose: employer logos, university logos, GitHub statistics, laboratory controls without a simulation, article math rendering, a headshot, and invented project screenshots. Playwright checks overflow from 360px through 1920px. The production build measured 365.76 kB raw / 99.43 kB estimated transfer. The warning budget is 380 kB. Lighthouse was not run.
 
 ## Phase 3 — Technical publishing
 

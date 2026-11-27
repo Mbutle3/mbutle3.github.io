@@ -10,8 +10,12 @@ Edit `src/config/site.json`.
 | --- | --- |
 | `name` | Display name. The site uses Michael Butler. |
 | `fullName` | Formal name in the résumé line, the author meta tag, and structured data. |
-| `role`, `headline`, `tagline`, `secondaryTagline` | Home page introduction. |
-| `introduction` | Home page and résumé summary. |
+| `role` | Job title used in structured data and the résumé. |
+| `headline` | The one supporting line under the name on the home page. |
+| `lead` | The short home introduction. One paragraph. |
+| `focus` | Professional focus line in the home snapshot. |
+| `tagline`, `secondaryTagline` | Pull quote on the about page. They are not stacked under the home headline. |
+| `introduction` | Résumé summary. |
 | `description` | Default meta description. |
 | `location` | City, state, and country. No street address. |
 | `github`, `linkedin`, `email` | Contact links. Leave `linkedin` or `email` as `null` to hide that row. |
@@ -30,8 +34,8 @@ Edit `src/config/profile.ts`. The employer, school, and earned certifications us
 - `certifications` supports `year`, `url`, and `expires`. Leave any of them `null` to hide that part. Do not list a certification you have not earned.
 - `objectives` is the professional-development list.
 - `biography` is the about page, one paragraph per string.
-- `principles` is the engineering philosophy on the home page.
-- `exploration` is the Current exploration section. Those topics are study, not job titles.
+- `principles` is the engineering philosophy on the about page.
+- `exploration` is the Current exploration section and the home interest cards. Those topics are study, not job titles.
 - `competencies` are grouped skills. `note` is the honest context for a group, taken from the first item in that group: professional work, exposure, or study. Do not add percentages.
 
 ## Projects

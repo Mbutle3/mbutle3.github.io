@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 test('home identifies the engineer and primary navigation works', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Michael Butler' })).toBeVisible();
+  await expect(page.getByText('Software engineer. Builder. Lifelong learner.')).toBeVisible();
   await expect(page.getByText('Backend Systems & Applied Computer Science')).toBeVisible();
   await page.waitForFunction(() => {
     const data = document.getElementById('structured-data')?.textContent ?? '';
@@ -112,7 +113,7 @@ test('contact lists the published profiles', async ({ page }) => {
 });
 
 test('home layout fits phone, tablet, and desktop widths', async ({ page }) => {
-  for (const width of [360, 390, 768, 1024, 1440]) {
+  for (const width of [360, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     const overflows = await page.evaluate(

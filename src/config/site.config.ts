@@ -18,6 +18,8 @@ export interface SiteConfig {
   fullName: string;
   role: string;
   headline: string;
+  focus: string;
+  lead: string;
   tagline: string;
   secondaryTagline: string;
   siteName: string;

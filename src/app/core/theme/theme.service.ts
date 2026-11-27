@@ -20,7 +20,7 @@ export class ThemeService {
       root.style.colorScheme = theme;
       this.meta.updateTag({
         name: 'theme-color',
-        content: theme === 'dark' ? '#0e0e10' : '#f6f6f4',
+        content: theme === 'dark' ? '#090d16' : '#f4f7fb',
       });
       if (!this.isBrowser) return;
       try {

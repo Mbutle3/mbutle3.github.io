@@ -15,20 +15,30 @@ import { SectionPage } from '../../shared/ui/section-page';
       summary="Longer technical articles. Mathematics, diagrams, and highlighted code are added with the publishing pipeline."
     >
       @if (articles.length === 0) {
-        <app-empty-state label="No articles published" message="No articles have been published." />
+        <app-empty-state
+          label="No articles published"
+          message="Essays will be listed here after they are published."
+        />
       } @else {
-        <ol class="border-y border-line">
+        <ol class="grid gap-4">
           @for (article of articles; track article.slug) {
-            <li class="border-b border-line py-5 last:border-b-0">
+            <li class="panel p-5">
+              <p class="text-sm text-ink-soft">{{ article.published }} · {{ article.category }}</p>
               @if (href(article.slug); as path) {
-                <a [routerLink]="path" class="content-link">{{ article.title }}</a>
+                <h2 class="mt-2 font-display text-xl">
+                  <a [routerLink]="path" class="card-link">{{ article.title }}</a>
+                </h2>
               } @else {
-                <p>{{ article.title }}</p>
+                <h2 class="mt-2 font-display text-xl">{{ article.title }}</h2>
               }
-              <p class="mt-1 font-mono text-xs text-ink-faint">
-                {{ article.published }} · {{ article.category }}
-              </p>
               <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{{ article.description }}</p>
+              @if (article.tags.length > 0) {
+                <ul class="mt-3 flex flex-wrap gap-2">
+                  @for (tag of article.tags; track tag) {
+                    <li class="badge">{{ tag }}</li>
+                  }
+                </ul>
+              }
             </li>
           }
         </ol>

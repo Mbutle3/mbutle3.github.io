@@ -12,7 +12,7 @@ import { buildBreadcrumbs } from '../../core/navigation/breadcrumbs';
   template: `
     @if (crumbs().length > 0) {
       <nav aria-label="Breadcrumb" class="mx-auto w-full max-w-6xl px-6 pt-6">
-        <ol class="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-faint">
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-ink-soft">
           @for (crumb of crumbs(); track crumb.path; let last = $last) {
             <li class="flex items-center gap-2">
               @if (last) {

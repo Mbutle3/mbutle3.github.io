@@ -6,9 +6,9 @@
   @if (projects.length === 0) {
     <app-empty-state label="No projects published" message="No case studies have been published." />
   } @else {
-    <div class="grid gap-4 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+    <div class="panel grid gap-4 p-4 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] md:p-5">
       <label class="block">
-        <span class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Search</span>
+        <span class="text-sm text-ink-soft">Search</span>
         <input
           type="search"
           class="field mt-2 w-full px-3 py-2 text-sm text-ink"
@@ -19,7 +19,7 @@
         />
       </label>
       <label class="block">
-        <span class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Technology</span>
+        <span class="text-sm text-ink-soft">Technology</span>
         <select
           class="field mt-2 w-full bg-canvas px-3 py-2 text-sm text-ink"
           [value]="technology()"
@@ -32,7 +32,7 @@
         </select>
       </label>
       <label class="block">
-        <span class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Category</span>
+        <span class="text-sm text-ink-soft">Category</span>
         <select
           class="field mt-2 w-full bg-canvas px-3 py-2 text-sm text-ink"
           [value]="category()"
@@ -45,7 +45,7 @@
         </select>
       </label>
       <label class="block">
-        <span class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Status</span>
+        <span class="text-sm text-ink-soft">Status</span>
         <select
           class="field mt-2 w-full bg-canvas px-3 py-2 text-sm text-ink"
           [value]="status()"
@@ -59,7 +59,7 @@
       </label>
     </div>
 
-    <p class="mt-6 font-mono text-xs text-ink-faint" aria-live="polite">{{ resultLabel(filtered().length) }}</p>
+    <p class="mt-6 text-sm text-ink-soft" aria-live="polite">{{ resultLabel(filtered().length) }}</p>
 
     @if (filtered().length === 0) {
       <p class="mt-4 text-sm text-ink-soft">No projects match these filters.</p>
@@ -67,22 +67,26 @@
         Clear filters
       </button>
     } @else {
-      <ol class="mt-2 border-y border-line">
+      <ol class="mt-4 grid gap-5">
         @for (project of filtered(); track project.slug) {
-          <li class="grid gap-4 border-b border-line py-5 last:border-b-0 sm:grid-cols-[9rem_minmax(0,1fr)]">
-            <app-project-cover [category]="project.category ?? 'Project'" />
-            <div>
-              <a [routerLink]="['/projects', project.slug]" class="content-link text-base">{{
-                project.title
-              }}</a>
-              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{{ project.description }}</p>
-              <p class="mt-2 font-mono text-xs text-ink-faint">
+          <li class="panel grid overflow-hidden md:grid-cols-[minmax(14rem,0.8fr)_minmax(0,1.2fr)]">
+            <app-project-cover class="min-h-48" [category]="project.category ?? 'Project'" />
+            <div class="p-6">
+              <p class="text-sm text-ink-soft">
                 <span class="status-dot" aria-hidden="true"></span>{{ statusLabels[project.status] }}
                 @if (project.category) {
-                  · {{ project.category }}
+                  <span> · {{ project.category }}</span>
                 }
-                · {{ project.stack.join(', ') }}
               </p>
+              <h2 class="mt-2 font-display text-2xl font-medium tracking-tight">
+                <a [routerLink]="['/projects', project.slug]" class="card-link">{{ project.title }}</a>
+              </h2>
+              <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">{{ project.description }}</p>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                @for (tool of project.stack; track tool) {
+                  <li class="badge">{{ tool }}</li>
+                }
+              </ul>
             </div>
           </li>
         }

@@ -1,5 +1,5 @@
 ---
-description: Accessible, restrained templates
+description: Accessible templates for the engineering portfolio
 globs: src/**/*.html
 alwaysApply: false
 ---
@@ -9,10 +9,14 @@ alwaysApply: false
 - One `h1` per page. Do not skip heading levels.
 - Use native controls (`button`, `a`, `input`). A click handler on a non-focusable element fails lint.
 - Icon-only buttons need an `aria-label`. Decorative icons stay unlabeled so Lucide marks them `aria-hidden`.
-- Use the design tokens: `bg-canvas`, `text-ink`, `text-ink-soft`, `text-ink-faint`, `border-line`.
-- No gradient panels, skill meters, carousels, or stock illustrations.
-- Controls may use a 2px radius. Do not introduce large rounded panels.
-- The hero may include one original system diagram. Do not add decorative motion.
-- Motion is a color or border change within 160ms, and `prefers-reduced-motion` already disables it.
+- Use the design tokens: `bg-canvas`, `bg-surface`, `bg-elevated`, `text-ink`, `text-ink-soft`, `border-line`, `text-accent`.
+- Display headings use `font-display`. Body copy stays in the sans face. Mono is for code and technical values.
+- Panels use `.panel` (about 14px radius) where a surface groups real content. Do not wrap every paragraph in a card.
+- Primary actions use `.btn.btn-primary`. Secondary actions use `.btn.btn-secondary`. Prose links stay `.content-link`.
+- Technology marks identify tools. Do not add skill meters, sponsorship language, or invented metrics.
+- Hero art must be an original illustration or a text composition of real facts. Do not add a generic node diagram as filler.
+- Motion is a color, border, or shadow change within 160ms. `prefers-reduced-motion` already disables it.
+- The résumé stays print-formal: no decorative panels, gradients, or icon rows.
+- Article prose may stay quieter than the marketing pages. Code, notes, and case-study bodies use `.markdown`.
 - Links that leave the site use `rel="noopener noreferrer"`.
 ---

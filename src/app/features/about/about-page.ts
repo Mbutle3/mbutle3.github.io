@@ -6,10 +6,11 @@ import { CredentialList } from '../../shared/profile/credential-list';
 import { Timeline } from '../../shared/profile/timeline';
 import { IndexList } from '../../shared/ui/index-list';
 import { SectionPage } from '../../shared/ui/section-page';
+import { TechMark, technologyMarks } from '../../shared/visual/tech-mark';
 
 @Component({
   selector: 'app-about-page',
-  imports: [SectionPage, Timeline, CredentialList, IndexList, NgOptimizedImage],
+  imports: [SectionPage, Timeline, CredentialList, IndexList, NgOptimizedImage, TechMark],
   templateUrl: './about-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -19,7 +20,9 @@ export class AboutPage {
   protected readonly lead = profile.biography[0] ?? site.introduction;
   protected readonly remainder = profile.biography.slice(1);
   protected readonly groups = groupCompetencies(profile.competencies);
+  protected readonly marks = technologyMarks;
   protected readonly exploration = profile.exploration;
+  protected readonly principles = profile.principles;
   protected readonly experienceNote = profile.experienceNote;
   protected readonly employment = profile.employment;
   protected readonly education = profile.education;

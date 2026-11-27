@@ -13,29 +13,25 @@ import { SectionPage } from '../../shared/ui/section-page';
       title="Contact"
       summary="Public professional paths. There is no contact form, because this site has no server."
     >
-      <dl class="max-w-2xl divide-y divide-line border-y border-line">
-        <div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
-          <dt class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Location</dt>
+      <dl class="panel max-w-2xl px-5">
+        <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+          <dt class="text-sm text-ink-soft">Location</dt>
           <dd>{{ location }}</dd>
         </div>
         @for (link of links; track link.href) {
-          <div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
-            <dt class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">
-              {{ link.label }}
-            </dt>
+          <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+            <dt class="text-sm text-ink-soft">{{ link.label }}</dt>
             <dd>
-              <a class="content-link break-all" [href]="link.href" [attr.rel]="link.rel">{{
-                link.text
-              }}</a>
+              <a class="content-link break-all" [href]="link.href" [attr.rel]="link.rel">{{ link.text }}</a>
             </dd>
           </div>
         }
         <div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
-          <dt class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Résumé</dt>
-          <dd class="flex flex-wrap gap-x-5 gap-y-2">
-            <a routerLink="/resume" class="content-link">View résumé</a>
+          <dt class="text-sm text-ink-soft">Résumé</dt>
+          <dd class="flex flex-wrap gap-3">
+            <a routerLink="/resume" class="btn btn-secondary">View résumé</a>
             @if (site.resumePdf) {
-              <a class="content-link" [href]="site.resumePdf">Download PDF</a>
+              <a class="btn btn-secondary" [href]="site.resumePdf">Download PDF</a>
             }
           </dd>
         </div>
