@@ -62,9 +62,9 @@ Employer and university logos are still not used. GitHub statistics are still no
 
 **Status:** accepted, 27 November 2026
 
-The verify job builds the site, runs the static smoke tests, and uploads `dist/engineering-lab/browser` with `actions/upload-artifact` under the name `site`. The deploy job downloads that artifact and publishes it with `actions/upload-pages-artifact`. It does not check out the repository or run `npm run build` again. The Pages upload creates the only artifact named `github-pages`.
+The verify job builds the site, runs the static smoke tests, and uploads `dist/engineering-lab/browser` twice: `actions/upload-artifact` under the name `site`, and `actions/upload-pages-artifact` as the Pages package. The deploy job publishes that package with `actions/deploy-pages`. It does not check out the repository or run `npm run build` again. The Pages upload runs in the verify job so the artifact exists before the deploy job lists it.
 
-**Trade-off:** the deploy job depends on artifact retention and on hidden files such as `.nojekyll` surviving the upload. The verify job requests `actions: write`, and both upload steps set `include-hidden-files`.
+**Trade-off:** the deploy job depends on the Pages artifact remaining available for the life of the run. The verify job requests `actions: write`, and both upload steps set `include-hidden-files` so `.nojekyll` is packaged.
 
 ## ADR 6 — `@lucide/angular` and self-hosted type
 
