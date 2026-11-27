@@ -1,0 +1,89 @@
+<a class="skip-link" href="#main">Skip to content</a>
+
+<app-command-palette #palette />
+
+<header class="no-print sticky top-0 z-40 border-b border-line bg-canvas relative">
+  <div class="mx-auto flex w-full max-w-6xl items-center gap-4 px-6 py-3">
+    <a routerLink="/" class="mr-auto leading-tight" (click)="closeMenu()">
+      <span class="block text-sm font-medium tracking-tight text-ink">{{ site.name }}</span>
+      <span class="block font-mono text-[0.65rem] tracking-[0.16em] text-ink-faint uppercase">
+        {{ site.siteName }}
+      </span>
+    </a>
+
+    <nav
+      id="site-navigation"
+      aria-label="Primary"
+      [class]="
+        menuOpen()
+          ? 'absolute inset-x-0 top-full flex flex-col gap-1 border-b border-line bg-canvas px-6 py-3 md:static md:flex-row md:items-center md:gap-5 md:border-0 md:bg-transparent md:px-0 md:py-0'
+          : 'hidden md:flex md:flex-row md:items-center md:gap-5'
+      "
+    >
+      @for (item of navigation; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+          class="nav-link px-1 py-2 text-sm md:py-1"
+          (click)="closeMenu()"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <button type="button" class="icon-button" aria-label="Search" aria-keyshortcuts="Control+K Meta+K" (click)="palette.openPalette()">
+      <svg lucideSearch [size]="18" />
+      <span class="hidden font-mono text-[0.65rem] tracking-wide text-ink-faint lg:inline">Ctrl K</span>
+    </button>
+
+    <button
+      type="button"
+      class="icon-button"
+      [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+      (click)="theme.toggle()"
+    >
+      @if (theme.theme() === 'dark') {
+        <svg lucideSun [size]="18" />
+      } @else {
+        <svg lucideMoon [size]="18" />
+      }
+    </button>
+
+    <button
+      type="button"
+      class="icon-button md:hidden"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="site-navigation"
+      [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+      (click)="toggleMenu()"
+    >
+      @if (menuOpen()) {
+        <svg lucideX [size]="18" />
+      } @else {
+        <svg lucideMenu [size]="18" />
+      }
+    </button>
+  </div>
+</header>
+
+<app-breadcrumbs />
+
+<main id="main" tabindex="-1" class="mx-auto w-full max-w-6xl flex-1 px-6 py-12 outline-none md:py-16">
+  <router-outlet />
+</main>
+
+<footer class="no-print mt-auto border-t border-line">
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-3 px-6 py-8 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between">
+    <p>© {{ year }} {{ site.name }}</p>
+    <ul class="flex flex-wrap gap-x-5 gap-y-2">
+      <li><a routerLink="/contact" class="content-link">Contact</a></li>
+      <li>
+        <a class="content-link" [href]="site.github" rel="me noopener noreferrer">GitHub</a>
+      </li>
+      <li><a routerLink="/resume" class="content-link">Résumé</a></li>
+    </ul>
+  </div>
+</footer>

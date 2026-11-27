@@ -1,0 +1,15 @@
+---
+description: Engineering Lab constraints for every change
+alwaysApply: true
+---
+
+# Engineering Lab
+
+- This site is statically hosted. Do not add a database, authentication, contact form backend, or a required server runtime.
+- Do not invent employment, education, certifications, metrics, testimonials, or project results. Leave unknown professional facts empty.
+- Do not commit secrets, API keys, or private personal information.
+- Keep content in `src/config` and `src/content`. Do not hard-code articles or résumé history inside components.
+- Prefer a small dependency over a new abstraction. Do not add a package without checking that it supports the installed Angular and Node versions.
+- Do not remove working behavior while changing nearby code.
+- Algorithm implementations stay pure and tested. Visualizations call them; they do not reimplement them.
+- Browser experiments must be labeled as simulations.

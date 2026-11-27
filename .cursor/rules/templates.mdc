@@ -1,0 +1,16 @@
+---
+description: Accessible, restrained templates
+globs: src/**/*.html
+alwaysApply: false
+---
+
+# Templates
+
+- One `h1` per page. Do not skip heading levels.
+- Use native controls (`button`, `a`, `input`). A click handler on a non-focusable element fails lint.
+- Icon-only buttons need an `aria-label`. Decorative icons stay unlabeled so Lucide marks them `aria-hidden`.
+- Use the design tokens: `bg-canvas`, `text-ink`, `text-ink-soft`, `text-ink-faint`, `border-line`.
+- No gradient panels, skill meters, carousels, or large decorative illustrations.
+- Corners stay square. Motion is a color or border change, and `prefers-reduced-motion` already disables it.
+- Links that leave the site use `rel="noopener noreferrer"`.
+---

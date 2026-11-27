@@ -1,0 +1,14 @@
+---
+description: Laboratory experiment structure and tests
+globs: src/app/features/lab/**/*
+alwaysApply: false
+---
+
+# Laboratory
+
+- Each experiment has a pure implementation module and a separate visualization component.
+- Export the implementation from something like `binary-search.ts` and test it in `binary-search.spec.ts`.
+- Controls call the pure function and render the returned steps. Do not hide the algorithm inside the template.
+- State the complexity when it is known, and say what the browser simulation does not model.
+- Lazy-load KaTeX, Mermaid, Shiki, or a large canvas library from the experiment route, not from the shell.
+---

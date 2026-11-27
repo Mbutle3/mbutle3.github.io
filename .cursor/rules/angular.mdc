@@ -1,0 +1,21 @@
+---
+description: Angular and TypeScript conventions for this site
+globs: src/**/*.ts
+alwaysApply: false
+---
+
+# Angular
+
+- Strict TypeScript. No `any`. Use `unknown` and narrow it.
+- Standalone components, `input()` and `output()`, signals, and `ChangeDetectionStrategy.OnPush`.
+- Do not set `standalone: true`. Do not use `@HostBinding` or `@HostListener`; use the `host` object.
+- Lazy-load feature pages. Keep the shell eager.
+- Access `document`, `window`, and `localStorage` only when `isPlatformBrowser` is true. Prerender runs the same components on the server.
+- Put page titles and descriptions on the route. Do not build document titles inside templates.
+- New laboratory code exports a pure function and a `*.spec.ts` before adding a visualization component.
+
+```typescript
+// Algorithm in its own file. The component only renders state.
+export function binarySearch(values: readonly number[], target: number): number { /* ... */ }
+```
+---

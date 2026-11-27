@@ -1,0 +1,93 @@
+# Implementation roadmap
+
+Personal engineering site for Michael Butler. The repository started as a license, a gitignore, and a one-line README. This plan is the sequence for turning it into a static, long-lived engineering platform.
+
+Status values: `not started`, `in progress`, `verified`.
+
+## Decisions that shape the plan
+
+- **Angular 21.2 LTS**, not Angular 22.3. Angular 22.3 is the newest stable release, and it refuses to run below Node.js 22.22.3, 24.15.0, or 26. This machine has Node.js 24.13.0. Angular 21.2 is the current LTS, supports this Node version, and includes the capabilities this site needs: standalone components, signals, zoneless change detection, Vitest, Tailwind, and static prerendering. Revisit Angular 22 after Node is upgraded. See `docs/DECISIONS.md`.
+- **Static output.** The app is prerendered at build time (`outputMode: "static"`). GitHub Pages serves the `browser/` directory. There is no server process, database, or authentication.
+- **Content stays out of components.** Professional data lives in typed config. Articles, notes, projects, and experiments will be discovered at build time into a generated manifest. The UI reads that manifest.
+- **Do not invent a career.** Employment, education, certifications, metrics, and project write-ups stay empty until they are supplied. Public facts already in this repository (name, GitHub account, stated skills and interests) may be shown.
+
+## Phase 1 — Foundation
+
+Status: **verified** on 27 November 2026
+
+Verified in this environment:
+
+- `npm run lint`
+- `npm test` (6 content checks, 13 unit tests)
+- `npm run e2e` (5 Playwright tests: navigation, theme persistence, Ctrl+K search, skip link, mobile menu)
+- `npm run build` prerendered 8 routes. Initial bundle measured at 337 kB raw / 92 kB estimated transfer. Budget is 360 kB warning and 420 kB error.
+- `dist/engineering-lab/browser` contains per-route HTML, `404.html` (client shell), `.nojekyll`, `robots.txt`, and `sitemap.xml`.
+
+Not done in this phase, on purpose: Lighthouse scores, article rendering, experiment interactions, and any employment history that has not been supplied.
+
+- Scaffold Angular 21 with standalone components, strict TypeScript, zoneless change detection, Tailwind CSS, and Vitest.
+- Establish `core`, `shared`, `layouts`, `features`, `config`, and `content` structure.
+- Design tokens, typography, dark/light theme (dark fallback), shell, primary navigation, command palette, breadcrumbs, and route metadata.
+- Lazy-loaded routes for every primary section, plus contact and a not-found page.
+- Build-time content manifest generator with schema checks and duplicate-slug detection.
+- Playwright coverage for navigation, theme, and keyboard search.
+- GitHub Actions: pull request verification and GitHub Pages deployment from `main`.
+- Project docs and Cursor rules.
+
+Exit criteria: `npm run lint`, `npm test`, `npm run e2e`, and `npm run build` succeed. Routes render in a production static build. Direct-link fallback for GitHub Pages is documented and generated.
+
+## Phase 2 — Professional website
+
+Status: **not started**
+
+- Home composed from config: introduction, philosophy, exploration areas, featured work, résumé and profile links.
+- About: biography, timeline, education, interests, competencies, development objectives.
+- Résumé: summary, employment, education, skills, certifications, selected projects, print stylesheet, optional PDF.
+- Projects: filterable directory and case-study pages. Constantime is a placeholder record with no invented detail.
+- Contact: GitHub, LinkedIn, email, and résumé. No form.
+
+Exit criteria: pages render real config or an explicit empty state. Lint, unit tests, e2e, and production build pass.
+
+## Phase 3 — Technical publishing
+
+Status: **not started**
+
+- Markdown pipeline for articles and notes: categories, tags, dates, reading time, related links.
+- Rendering: sanitized HTML, heading table of contents, KaTeX, Shiki, Mermaid, copy-code.
+- Blog index with full-text search. Note index as a compact knowledge base.
+- Example article on binary search: midpoint calculation, boundaries, and complexity.
+- Previous/next navigation and shareable URLs.
+- Command palette includes articles and notes.
+
+Exit criteria: the example article prerenders with math, a highlighted code block, and a diagram. Search finds it. Lint, tests, and production build pass.
+
+## Phase 4 — Engineering laboratory
+
+Status: **not started**
+
+- Experiment directory by category, with a shared experiment layout.
+- Algorithm modules kept separate from visualization components.
+- Working experiments:
+  1. Binary search visualizer
+  2. Stack and queue visualizer
+  3. LRU cache simulator
+  4. Token bucket rate limiter simulator
+- Each experiment states that it is a browser simulation.
+- Unit tests for the algorithm implementations.
+
+Exit criteria: each experiment accepts input and shows execution in the browser. Algorithm tests pass. Expensive diagram and highlight libraries stay lazy. Production build passes.
+
+## Phase 5 — Quality assurance
+
+Status: **not started**
+
+- Keyboard and screen-reader pass on primary flows.
+- Layout check at phone, tablet, laptop, and wide desktop widths.
+- Production Lighthouse pass on home, résumé, an article, and an experiment. Target 95+ performance. Record the measured scores; do not estimate them in advance.
+- Confirm sitemap, robots, canonical URLs, Open Graph tags, and prerendered HTML.
+- Confirm GitHub Pages base href, nested routes, refresh, and the 404 shell.
+- Update this roadmap with measured results and remaining work.
+
+## Verification rule
+
+A phase is not marked verified until its lint, relevant tests, and production build have been run in this environment and the failures from those runs are fixed.

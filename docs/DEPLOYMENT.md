@@ -1,0 +1,54 @@
+# Deployment
+
+The hosted site is a GitHub user site: `https://mbutle3.github.io/`. The workflow is `.github/workflows/pages.yml`.
+
+## What the workflow does
+
+On every pull request and every push to `main`:
+
+1. `npm ci`
+2. `npm run lint`
+3. `npm test`
+4. Playwright Chromium install and `npm run e2e`
+5. `npm run build`
+
+A push to `main` that passes those steps uploads `dist/engineering-lab/browser` with `actions/upload-pages-artifact` and deploys it with `actions/deploy-pages`. Hidden files are included so `.nojekyll` is part of the artifact. Jekyll must not process the upload; Angular output contains paths Jekyll would otherwise drop.
+
+The workflow uses Node.js 22, which satisfies Angular 21. Local Node.js 24.13 is also within the engine range.
+
+## Repository settings
+
+These are one-time settings in the GitHub repository. The workflow cannot turn them on by itself.
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Leave the custom domain empty unless you have one. This repository is a user site, so the project site path is the domain root.
+4. The first successful deploy creates the `github-pages` environment. It needs the `pages: write` and `id-token: write` permissions already declared on the deploy job.
+5. The default branch should be `main`. The workflow only deploys pushes to `main`.
+
+If the repository is renamed away from `mbutle3.github.io`, it becomes a project site and the files will be served from a subpath.
+
+## Base href
+
+`angular.json` sets `baseHref` to `/`, and `src/index.html` has `<base href="/">`. The canonical origin is `url` in `src/config/site.config.ts` (`https://mbutle3.github.io`).
+
+For a project site such as `https://mbutle3.github.io/some-repo/`:
+
+1. Set `baseHref` in `angular.json` to `/some-repo/`.
+2. Set the `<base href>` in `src/index.html` to the same path.
+3. Change `site.url` to `https://mbutle3.github.io/some-repo` with no trailing slash. The sitemap and canonical links are built from that value.
+
+## Routes and refresh
+
+Prerender writes `about/index.html`, `lab/index.html`, and the same for every static route. GitHub Pages serves those files for `/about` and `/about/`.
+
+A path with no file returns `404.html`, which is a copy of the client shell (`index.csr.html`). The address bar keeps the path the visitor requested, and the Angular router renders the not-found page. That is why a refresh of a prerendered page shows the page, and a refresh of an unknown page shows "Page not found" instead of the home page.
+
+## Local production check
+
+```bash
+npm run build
+npx --yes serve dist/engineering-lab/browser
+```
+
+`serve` is only a local preview. It is not part of the deployed system.

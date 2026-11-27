@@ -1,0 +1,38 @@
+<header class="border-b border-line pb-14 md:pb-20">
+  <p class="font-mono text-[0.7rem] tracking-[0.18em] text-ink-faint uppercase">{{ site.role }}</p>
+  <h1 class="mt-4 max-w-3xl text-4xl font-medium tracking-tight text-ink md:text-5xl">
+    {{ site.name }}
+  </h1>
+  <p class="mt-8 max-w-2xl text-lg leading-relaxed text-ink-soft">{{ site.philosophy }}</p>
+  <p class="mt-4 max-w-2xl leading-relaxed text-ink-soft">{{ site.introduction }}</p>
+  <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+    <li><a routerLink="/resume" class="content-link">Résumé</a></li>
+    <li>
+      <a class="content-link" [href]="site.github" rel="me noopener noreferrer">GitHub</a>
+    </li>
+    @if (site.linkedin) {
+      <li>
+        <a class="content-link" [href]="site.linkedin" rel="me noopener noreferrer">LinkedIn</a>
+      </li>
+    }
+    @if (site.email) {
+      <li>
+        <a class="content-link" [href]="'mailto:' + site.email">Email</a>
+      </li>
+    }
+  </ul>
+</header>
+
+<section class="pt-14" aria-labelledby="exploration-heading">
+  <h2 id="exploration-heading" class="font-mono text-[0.7rem] tracking-[0.18em] text-ink-faint uppercase">
+    Current exploration
+  </h2>
+  <ol class="mt-6 border-y border-line">
+    @for (interest of interests; track interest.label) {
+      <li class="grid grid-cols-[3rem_1fr] items-baseline gap-4 border-b border-line py-3 last:border-b-0">
+        <span class="font-mono text-xs text-ink-faint">{{ interest.index }}</span>
+        <span>{{ interest.label }}</span>
+      </li>
+    }
+  </ol>
+</section>

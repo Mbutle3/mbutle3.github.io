@@ -1,0 +1,7 @@
+dist
+node_modules
+coverage
+.angular
+src/content/manifest.generated.ts
+public/sitemap.xml
+package-lock.json
