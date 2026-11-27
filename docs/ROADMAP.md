@@ -59,6 +59,24 @@ Empty on purpose until supplied: employment, education, certifications, objectiv
 
 Exit criteria: pages render real config or an explicit empty state. Lint, unit tests, e2e, production build, and static smoke tests pass.
 
+### Personalization
+
+Applied on 27 November 2026 from supplied professional facts. Verified again in this environment:
+
+- `npm run lint`
+- `npm test` (11 content checks, 33 unit tests)
+- `npm run e2e` (12 Playwright tests, including both themes, the résumé, and Constantime)
+- `npm run build` prerendered 9 routes, including `/projects/constantime`. Initial bundle 356.24 kB raw / 97.51 kB estimated transfer, under the 360 kB warning.
+- `npm run smoke` (11 tests). Direct load and refresh include the Constantime case study.
+
+Employment dates, achievement bullets, LinkedIn, email, a headshot, and a résumé PDF are still unset. Constantime is published as in development, without a repository, demo, screenshots, or usage metrics.
+
+### Visual refinement
+
+Applied on 27 November 2026 without a framework change. The palette, monogram, hero diagram, project covers, timeline marks, and search result kinds are documented in `docs/DESIGN_SYSTEM.md` and `docs/VISUAL_ASSETS.md`.
+
+Not added, on purpose: brand logos, employer logos, GitHub statistics, laboratory controls without a simulation, article math rendering, and committed screenshot binaries. Playwright checks overflow from 360px through 1440px. The production build stayed at 358.22 kB raw / 97.95 kB estimated transfer, under the 360 kB warning. Lighthouse was not run in this pass.
+
 ## Phase 3 — Technical publishing
 
 Status: **not started**

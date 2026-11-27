@@ -29,9 +29,9 @@ Feature routes are lazy. The shell, theme toggle, and command palette are on eve
 
 ## Rendering
 
-`src/app/app.routes.server.ts` prerenders every route. The published build on 27 November 2026 produced 8 static HTML files (home, about, projects, lab, blog, notes, résumé, contact).
+`src/app/app.routes.server.ts` prerenders every route. The published build on 27 November 2026 produced 9 static HTML files: the eight section pages plus `/projects/constantime`.
 
-Project case studies are the parameterized route `projects/:slug`. `getPrerenderParams` returns one entry per published project, with `PrerenderFallback.None`, so only those slugs become HTML. The published build has no projects, so it emits `projects/index.html` and no slug directories. A local check with `INCLUDE_FIXTURES=1` prerendered `/projects/local-case-study` and then the published build was restored.
+Project case studies are the parameterized route `projects/:slug`. `getPrerenderParams` returns one entry per published project, with `PrerenderFallback.None`, so only those slugs become HTML. A local check with `INCLUDE_FIXTURES=1` can prerender an extra fixture route; that variable stays unset for the published build.
 
 Unknown URLs have no file. `scripts/prepare-pages.mjs` copies `index.csr.html` to `404.html`. GitHub Pages serves that file and leaves the requested path in the address bar, so the client router can show the in-app not-found page. Prerendered URLs do not use that fallback; they are real HTML. `prepare-pages.mjs` fails the build if a sitemap URL has no matching HTML file.
 
@@ -63,13 +63,13 @@ When an external service is actually needed, call it from a function under `src/
 
 ## Performance budget
 
-Measured with `npm run build` on 27 November 2026, after the Phase 2 pages:
+Measured with `npm run build` on 27 November 2026, after personalization:
 
 | | Raw | Estimated transfer |
 | --- | ---: | ---: |
-| Initial JavaScript and CSS | 346.87 kB | 94.76 kB |
+| Initial JavaScript and CSS | 358.22 kB | 97.95 kB |
 
-Phase 1 measured 337 kB raw / 92 kB estimated transfer. The case-study Markdown renderer stays in the lazy project route.
+Phase 1 measured 337 kB raw / 92 kB estimated transfer. The warning budget remains 360 kB and the error budget remains 420 kB. Profile records stay in the lazy page bundles. Structured data reads the smaller identity record in `src/config/profile-identity.ts`.
 
 `angular.json` warns above 360 kB raw and fails above 420 kB raw. Those numbers are the Angular builder's uncompressed initial budget. They are not a Lighthouse score. Lighthouse is still outstanding; see the roadmap.
 

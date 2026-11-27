@@ -42,11 +42,13 @@ export class CommandPalette {
       label: item.label,
       path: item.path,
       description: item.description,
+      group: 'Page',
     })),
     ...projects.map((project) => ({
       label: project.title,
       path: `/projects/${project.slug}`,
       description: project.description,
+      group: 'Project',
     })),
   ];
 

@@ -4,6 +4,8 @@ import { Meta } from '@angular/platform-browser';
 import { NavigationEnd, Router, TitleStrategy } from '@angular/router';
 import { filter } from 'rxjs';
 import { canonicalUrl, descriptionFromRoute, formatDocumentTitle } from './document-title';
+import { absoluteAsset, structuredData } from './structured-data';
+import { site } from '../../../config/site.config';
 
 @Injectable({ providedIn: 'root' })
 export class PageMetaService {
@@ -25,14 +27,41 @@ export class PageMetaService {
     const canonical = canonicalUrl(url);
 
     this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ name: 'author', content: site.fullName });
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: canonical });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
-    this.meta.updateTag({ name: 'twitter:card', content: 'summary' });
+    this.meta.updateTag({ property: 'og:site_name', content: site.siteName });
     this.meta.updateTag({ name: 'twitter:title', content: title });
     this.meta.updateTag({ name: 'twitter:description', content: description });
+    this.setShareImage(site.headshot ? absoluteAsset(site.headshot.src) : absoluteAsset('og.svg'));
     this.setCanonical(canonical);
+    this.setStructuredData();
+  }
+
+  private setShareImage(image: string | null): void {
+    const card = image ? 'summary_large_image' : 'summary';
+    this.meta.updateTag({ name: 'twitter:card', content: card });
+    if (image) {
+      this.meta.updateTag({ property: 'og:image', content: image });
+      this.meta.updateTag({ name: 'twitter:image', content: image });
+      return;
+    }
+    this.meta.removeTag('property="og:image"');
+    this.meta.removeTag('name="twitter:image"');
+  }
+
+  private setStructuredData(): void {
+    const id = 'structured-data';
+    let script = this.document.getElementById(id);
+    if (!script) {
+      script = this.document.createElement('script');
+      script.id = id;
+      script.setAttribute('type', 'application/ld+json');
+      this.document.head.appendChild(script);
+    }
+    script.textContent = JSON.stringify(structuredData());
   }
 
   private setCanonical(url: string): void {

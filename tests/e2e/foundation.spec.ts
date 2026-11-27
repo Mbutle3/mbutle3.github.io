@@ -3,17 +3,25 @@ import { expect, test } from '@playwright/test';
 test('home identifies the engineer and primary navigation works', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Michael Butler' })).toBeVisible();
+  await expect(page.getByText('Backend Systems & Applied Computer Science')).toBeVisible();
+  await page.waitForFunction(() => {
+    const data = document.getElementById('structured-data')?.textContent ?? '';
+    return data.includes('Michael Antonio Butler') && data.includes('https://mbutle3.github.io/') && !data.includes('telephone');
+  });
   await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Lab' }).click();
   await expect(page).toHaveURL(/\/lab$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Engineering Lab' })).toBeVisible();
 });
 
-test('theme toggle persists light mode', async ({ page }) => {
+test('theme toggle persists light mode and can return to dark', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/dark/);
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
   await expect(page.locator('html')).toHaveClass(/light/);
   await page.reload();
   await expect(page.locator('html')).toHaveClass(/light/);
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await expect(page.locator('html')).toHaveClass(/dark/);
 });
 
 test('command palette opens from the keyboard', async ({ page }) => {
@@ -63,26 +71,37 @@ test('skip link moves focus to content', async ({ page }) => {
   await expect(page.locator('#main')).toBeFocused();
 });
 
-test('about and résumé render configured records and hide empty history', async ({ page }) => {
+test('about and résumé render the published professional record', async ({ page }) => {
   await page.goto('/about');
-  await expect(page.getByRole('heading', { level: 2, name: 'Technical competencies' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 3, name: 'Languages' })).toBeVisible();
-  await expect(page.getByText('C#', { exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: 'Engineering interests' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Experience' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 3, name: 'Software Engineer', exact: true })).toBeVisible();
+  await expect(page.getByText('Wells Fargo').first()).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Education' })).toBeVisible();
+  await expect(page.getByText('North Carolina Agricultural and Technical State University').first()).toBeVisible();
+  await expect(page.getByText('Azure Fundamentals (AZ-900)')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Current exploration' })).toBeVisible();
   await expect(page.getByText('Not published')).toHaveCount(0);
-  await expect(page.getByRole('heading', { level: 2, name: 'Experience' })).toHaveCount(0);
+  await expect(page.getByText('GPA')).toHaveCount(0);
 
   await page.goto('/resume');
-  await expect(page.getByRole('heading', { level: 2, name: 'Technical skills' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: 'Summary' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Michael Butler' })).toBeVisible();
+  await expect(page.getByText('Michael Antonio Butler')).toBeVisible();
+  await expect(page.getByText('Charlotte, North Carolina, United States')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Experience' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Certifications' })).toBeVisible();
   await expect(page.getByText('Not published')).toHaveCount(0);
-  await expect(page.getByRole('heading', { level: 2, name: 'Experience' })).toHaveCount(0);
 });
 
-test('projects directory stays empty until a case study is published', async ({ page }) => {
+test('Constantime is listed as in-development work', async ({ page }) => {
   await page.goto('/projects');
-  await expect(page.getByText('No case studies have been published.')).toBeVisible();
-  await expect(page.getByRole('searchbox')).toHaveCount(0);
+  await expect(page.getByRole('searchbox', { name: 'Search' })).toBeVisible();
+  await page.getByRole('link', { name: 'Constantime' }).click();
+  await expect(page).toHaveURL(/\/projects\/constantime$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Constantime' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Status' })).toBeVisible();
+  await expect(page.getByText('in development', { exact: false }).first()).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1, name: 'Constantime' })).toBeVisible();
 });
 
 test('contact lists the published profiles', async ({ page }) => {
@@ -93,15 +112,15 @@ test('contact lists the published profiles', async ({ page }) => {
 });
 
 test('home layout fits phone, tablet, and desktop widths', async ({ page }) => {
-  for (const width of [390, 768, 1280]) {
+  for (const width of [360, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     const overflows = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
     );
     expect(overflows).toBe(false);
-    await expect(page.getByRole('list', { name: 'Profile' }).getByRole('link', { name: 'Résumé' })).toBeVisible();
-    await expect(page.getByRole('list', { name: 'Profile' }).getByRole('link', { name: 'Projects' })).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Profile' }).getByRole('link', { name: 'View résumé' })).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Profile' }).getByRole('link', { name: 'Explore my work' })).toBeVisible();
   }
 });
 

@@ -1,36 +1,16 @@
-<app-section-page eyebrow="Profile" title="About" [summary]="site.introduction">
-  <p class="max-w-2xl text-lg leading-snug tracking-tight">{{ site.philosophy }}</p>
-
-  @if (groups.length > 0) {
-    <section class="mt-12" aria-labelledby="competencies-heading">
-      <h2 id="competencies-heading" class="text-lg font-medium tracking-tight">Technical competencies</h2>
-      <div class="mt-6 grid gap-8 sm:grid-cols-3">
-        @for (group of groups; track group.group) {
-          <section [attr.aria-labelledby]="headingId(group.group)">
-            <h3
-              [id]="headingId(group.group)"
-              class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase"
-            >
-              {{ group.group }}
-            </h3>
-            <ul class="mt-3 divide-y divide-line border-y border-line">
-              @for (name of group.names; track name) {
-                <li class="py-2.5 text-sm">{{ name }}</li>
-              }
-            </ul>
-          </section>
-        }
-      </div>
-    </section>
+<app-section-page eyebrow="Profile" title="About" [summary]="lead">
+  @if (site.headshot; as photo) {
+    <img
+      class="mb-10 border border-line"
+      [ngSrc]="photo.src"
+      [width]="photo.width"
+      [height]="photo.height"
+      [alt]="photo.alt"
+    />
   }
 
-  @if (interests.length > 0) {
-    <section class="mt-12" aria-labelledby="interests-heading">
-      <h2 id="interests-heading" class="text-lg font-medium tracking-tight">Engineering interests</h2>
-      <div class="mt-4">
-        <app-index-list [items]="interests" />
-      </div>
-    </section>
+  @for (paragraph of remainder; track paragraph) {
+    <p class="mt-4 max-w-2xl leading-relaxed text-ink-soft">{{ paragraph }}</p>
   }
 
   @if (employment.length > 0) {
@@ -39,6 +19,9 @@
       <div class="mt-4">
         <app-timeline [items]="employment" />
       </div>
+      @if (experienceNote) {
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">{{ experienceNote }}</p>
+      }
     </section>
   }
 
@@ -56,6 +39,56 @@
       <h2 id="certifications-heading" class="text-lg font-medium tracking-tight">Certifications</h2>
       <div class="mt-4">
         <app-credential-list [items]="certifications" />
+      </div>
+    </section>
+  }
+
+  @if (groups.length > 0) {
+    <section class="mt-12" aria-labelledby="competencies-heading">
+      <h2 id="competencies-heading" class="text-lg font-medium tracking-tight">Technical competencies</h2>
+      <p class="mt-3 max-w-2xl text-sm text-ink-soft">
+        Grouped by discipline. A label under each group says whether it comes from professional work, exposure, or study. Nothing here is a proficiency score.
+      </p>
+      <div class="mt-6 grid gap-8 sm:grid-cols-2">
+        @for (group of groups; track group.group) {
+          <section [attr.aria-labelledby]="headingId(group.group)">
+            <h3
+              [id]="headingId(group.group)"
+              class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase"
+            >
+              {{ group.group }}
+            </h3>
+            @if (group.note) {
+              <p class="mt-2 text-xs text-ink-faint">{{ group.note }}</p>
+            }
+            <ul class="mt-3 divide-y divide-line border-y border-line">
+              @for (name of group.names; track name) {
+                <li class="py-2.5 text-sm">{{ name }}</li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    </section>
+  }
+
+  @if (exploration.length > 0) {
+    <section class="mt-12" aria-labelledby="exploration-heading">
+      <h2 id="exploration-heading" class="text-lg font-medium tracking-tight">Current exploration</h2>
+      <p class="mt-3 max-w-2xl text-sm text-ink-soft">
+        Ongoing study. These are not professional specializations or formal research appointments.
+      </p>
+      <div class="mt-6 grid gap-8">
+        @for (area of exploration; track area.title) {
+          <section [attr.aria-labelledby]="areaId(area.title)">
+            <h3 [id]="areaId(area.title)" class="text-base font-medium">{{ area.title }}</h3>
+            <ul class="mt-3 divide-y divide-line border-y border-line">
+              @for (topic of area.topics; track topic) {
+                <li class="py-2.5 text-sm">{{ topic }}</li>
+              }
+            </ul>
+          </section>
+        }
       </div>
     </section>
   }

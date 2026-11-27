@@ -16,10 +16,12 @@ Tokens live in `src/styles.css`. Components use the Tailwind utilities that poin
 | `--ink-soft` | `text-ink-soft` | `#b4b4bc` | `#3f3f46` | Secondary text |
 | `--ink-faint` | `text-ink-faint` | `#8d8d96` | `#52525b` | Labels and indexes |
 | `--focus` | — | `#f2f2f3` | `#1a1a1c` | `:focus-visible` outline |
+| `--accent` | `text-accent` | `#9eb6ff` | `#2f4f93` | Monogram, active underline, diagram nodes |
+| `--ok` | — | `#6fbfa3` | `#1f7a5c` | Status dot, always paired with text |
 
 `--ink-faint` on `--canvas` is the lowest-contrast text pair. Measured contrast is 5.9:1 in dark and 7.1:1 in light, which clears WCAG 2.2 AA for normal text. Faint text on the muted row is lower (5.1:1 dark, 6.6:1 light) and still clears AA; recheck it if either color changes.
 
-There is no accent hue. The active navigation item is the primary text color with a 1px underline.
+The accent is a muted blue, not a fill color. Light and dark palettes are chosen separately. The light page is warm paper (`#f6f6f4`) with a deeper blue mark. The dark page is obsidian with a lighter blue mark. Emerald is only the status dot.
 
 ## Type
 
@@ -31,11 +33,13 @@ There is no accent hue. The active navigation item is the primary text color wit
 
 ## Space and shape
 
-Use Tailwind's spacing scale. Section breaks are `mt-10` or a border, not a stack of cards. Corners are square. Do not introduce `rounded-xl` panels.
+Use Tailwind's spacing scale. Section breaks are `mt-10` or a border. Controls and covers use a 2px radius (`--radius`). Do not introduce `rounded-xl` panels.
+
+`.tech-grid` is a static dot grid for the hero diagram, project covers, and the empty laboratory. It does not animate.
 
 ## Motion
 
-Hover and theme changes may transition color or border. `prefers-reduced-motion: reduce` shortens animations and transitions in `styles.css`. Do not add looping or entrance animation.
+Color and border changes use `--ease` (160ms). Theme changes transition the page background. `prefers-reduced-motion: reduce` shortens animations and transitions in `styles.css`. Do not add looping or entrance animation.
 
 ## Components
 

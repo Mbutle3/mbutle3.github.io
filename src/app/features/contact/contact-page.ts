@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { profileLinks } from '../../../config/profile-links';
-import { site } from '../../../config/site.config';
+import { formatLocation, site } from '../../../config/site.config';
 import { SectionPage } from '../../shared/ui/section-page';
 
 @Component({
@@ -14,6 +14,10 @@ import { SectionPage } from '../../shared/ui/section-page';
       summary="Public professional paths. There is no contact form, because this site has no server."
     >
       <dl class="max-w-2xl divide-y divide-line border-y border-line">
+        <div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
+          <dt class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Location</dt>
+          <dd>{{ location }}</dd>
+        </div>
         @for (link of links; track link.href) {
           <div class="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline">
             <dt class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">
@@ -42,5 +46,6 @@ import { SectionPage } from '../../shared/ui/section-page';
 })
 export class ContactPage {
   protected readonly site = site;
+  protected readonly location = formatLocation(site.location);
   protected readonly links = profileLinks(site);
 }

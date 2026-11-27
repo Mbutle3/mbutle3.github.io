@@ -1,8 +1,13 @@
 @if (project(); as project) {
   <article>
     <header class="border-b border-line pb-8">
-      <p class="font-mono text-[0.7rem] tracking-[0.18em] text-ink-faint uppercase">Case study</p>
-      <h1 class="mt-3 max-w-3xl text-3xl font-medium tracking-tight md:text-4xl">{{ project.title }}</h1>
+      <div class="grid gap-6 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-end">
+        <app-project-cover [category]="project.category ?? 'Project'" />
+        <div>
+          <p class="font-mono text-[0.7rem] tracking-[0.18em] text-ink-faint uppercase">Case study</p>
+          <h1 class="mt-3 max-w-3xl text-3xl font-medium tracking-tight md:text-4xl">{{ project.title }}</h1>
+        </div>
+      </div>
       <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">{{ project.description }}</p>
       <p class="mt-4 font-mono text-xs text-ink-faint">
         {{ statusLabels[project.status] }}

@@ -3,21 +3,21 @@
     "path": "/",
     "label": "Home",
     "title": "Home",
-    "description": "Engineering notes, project write-ups, and browser-based experiments.",
+    "description": "Michael Butler is a software engineer in Charlotte, North Carolina. Engineering Lab documents his work in backend systems, computer science, and applied software.",
     "primary": true
   },
   {
     "path": "/about",
     "label": "About",
     "title": "About",
-    "description": "Professional background, technical competencies, and engineering interests.",
+    "description": "Biography, Wells Fargo experience, computer science degree, and current technical study for Michael Butler.",
     "primary": true
   },
   {
     "path": "/projects",
     "label": "Projects",
     "title": "Projects",
-    "description": "Case studies covering architecture, trade-offs, and lessons from software projects.",
+    "description": "Software project case studies by Michael Butler, including work that is still in development.",
     "primary": true
   },
   {
@@ -45,14 +45,14 @@
     "path": "/resume",
     "label": "Résumé",
     "title": "Résumé",
-    "description": "Professional summary, experience, education, and technical skills.",
+    "description": "Résumé for Michael Butler, software engineer in Charlotte: experience, education, certification, and technical background.",
     "primary": true
   },
   {
     "path": "/contact",
     "label": "Contact",
     "title": "Contact",
-    "description": "Public professional contact paths, including GitHub and the résumé.",
+    "description": "GitHub and résumé for Michael Butler, a software engineer in Charlotte, North Carolina.",
     "primary": false
   }
 ]

@@ -7,7 +7,7 @@ export interface RouteDataNode {
 
 export function formatDocumentTitle(pageTitle: string | undefined): string {
   if (!pageTitle || pageTitle === 'Home') {
-    return `${site.name} · ${site.siteName}`;
+    return `${site.name} · ${site.role}`;
   }
   return `${pageTitle} · ${site.name}`;
 }

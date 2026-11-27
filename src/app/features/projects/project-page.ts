@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { projectBodies } from '../../../content/project-bodies.generated';
 import { projectStatusLabels } from '../../../content/models';
 import { renderMarkdown } from '../../core/content/markdown';
+import { ProjectCover } from '../../shared/visual/project-cover';
 import { NotFoundPage } from '../not-found/not-found-page';
 import { projectBySlug } from './project-route';
 
 @Component({
   selector: 'app-project-page',
-  imports: [NotFoundPage],
+  imports: [NotFoundPage, ProjectCover],
   templateUrl: './project-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

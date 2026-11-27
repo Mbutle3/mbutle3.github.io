@@ -4,11 +4,12 @@ import { projects } from '../../../content/registry';
 import { projectStatusLabels } from '../../../content/models';
 import { EmptyState } from '../../shared/ui/empty-state';
 import { SectionPage } from '../../shared/ui/section-page';
+import { ProjectCover } from '../../shared/visual/project-cover';
 import { filterProjects, projectFilterOptions } from './project-filter';
 
 @Component({
   selector: 'app-projects-page',
-  imports: [SectionPage, EmptyState, RouterLink],
+  imports: [SectionPage, EmptyState, RouterLink, ProjectCover],
   templateUrl: './projects-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

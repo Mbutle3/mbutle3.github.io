@@ -35,7 +35,8 @@ npm run build
 
 | Task | Place |
 | --- | --- |
-| Name, links, philosophy | `src/config/site.json` |
+| Name, links, location, headshot | `src/config/site.json` |
+| How to update personal facts | [docs/PERSONALIZATION_GUIDE.md](docs/PERSONALIZATION_GUIDE.md) |
 | Skills, employment, education | `src/config/profile.ts` |
 | Navigation labels | `src/config/navigation.json` |
 | Which collections have detail routes | `src/config/indexing.json` |
@@ -43,7 +44,7 @@ npm run build
 | Articles, notes, projects, experiments | `src/content/` |
 | Visual tokens | `src/styles.css` |
 
-Guides: [architecture](docs/ARCHITECTURE.md), [design system](docs/DESIGN_SYSTEM.md), [content](docs/CONTENT_GUIDE.md), [deployment](docs/DEPLOYMENT.md), [decisions](docs/DECISIONS.md), [roadmap](docs/ROADMAP.md).
+Guides: [architecture](docs/ARCHITECTURE.md), [design system](docs/DESIGN_SYSTEM.md), [visual assets](docs/VISUAL_ASSETS.md), [content](docs/CONTENT_GUIDE.md), [personalization](docs/PERSONALIZATION_GUIDE.md), [deployment](docs/DEPLOYMENT.md), [decisions](docs/DECISIONS.md), [roadmap](docs/ROADMAP.md).
 
 ## License
 

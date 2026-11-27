@@ -48,6 +48,14 @@ The generated manifest holds titles, descriptions, tags, and dates. Markdown bod
 
 **Trade-off:** adding a blog or lab detail route requires an indexing entry as well as the Angular route. A missing entry keeps the URL out of the sitemap instead of advertising a 404.
 
+## ADR 9 — Original marks, no borrowed brand logos
+
+**Status:** accepted, 27 November 2026
+
+The monogram, favicon, share image, hero diagram, and project covers are original SVG. Technology names stay text. Employer and university logos are not used. GitHub statistics are not fetched, because a build-time request can fail and a missing response must not be replaced with invented activity.
+
+**Trade-off:** repository languages and contribution counts are absent. The GitHub link remains. A share image is SVG, which some networks do not render; a PNG can replace `public/og.svg` later.
+
 ## ADR 8 — Deploy the artifact that passed verification
 
 **Status:** accepted, 27 November 2026

@@ -2,8 +2,8 @@ import { canonicalUrl, descriptionFromRoute, formatDocumentTitle } from './docum
 
 describe('document metadata', () => {
   it('uses the site title on the home page', () => {
-    expect(formatDocumentTitle(undefined)).toBe('Michael Butler · Engineering Lab');
-    expect(formatDocumentTitle('Home')).toBe('Michael Butler · Engineering Lab');
+    expect(formatDocumentTitle(undefined)).toBe('Michael Butler · Software Engineer');
+    expect(formatDocumentTitle('Home')).toBe('Michael Butler · Software Engineer');
     expect(formatDocumentTitle('Lab')).toBe('Lab · Michael Butler');
   });
 

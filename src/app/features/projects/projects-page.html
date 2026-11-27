@@ -11,7 +11,7 @@
         <span class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Search</span>
         <input
           type="search"
-          class="mt-2 w-full border border-line bg-transparent px-3 py-2 text-sm text-ink outline-none"
+          class="field mt-2 w-full px-3 py-2 text-sm text-ink"
           placeholder="Title, stack, or description"
           autocomplete="off"
           [value]="query()"
@@ -21,7 +21,7 @@
       <label class="block">
         <span class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Technology</span>
         <select
-          class="mt-2 w-full border border-line bg-canvas px-3 py-2 text-sm text-ink"
+          class="field mt-2 w-full bg-canvas px-3 py-2 text-sm text-ink"
           [value]="technology()"
           (change)="onTechnology($event)"
         >
@@ -34,7 +34,7 @@
       <label class="block">
         <span class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Category</span>
         <select
-          class="mt-2 w-full border border-line bg-canvas px-3 py-2 text-sm text-ink"
+          class="field mt-2 w-full bg-canvas px-3 py-2 text-sm text-ink"
           [value]="category()"
           (change)="onCategory($event)"
         >
@@ -47,7 +47,7 @@
       <label class="block">
         <span class="font-mono text-[0.7rem] tracking-[0.16em] text-ink-faint uppercase">Status</span>
         <select
-          class="mt-2 w-full border border-line bg-canvas px-3 py-2 text-sm text-ink"
+          class="field mt-2 w-full bg-canvas px-3 py-2 text-sm text-ink"
           [value]="status()"
           (change)="onStatus($event)"
         >
@@ -69,18 +69,21 @@
     } @else {
       <ol class="mt-2 border-y border-line">
         @for (project of filtered(); track project.slug) {
-          <li class="border-b border-line py-5 last:border-b-0">
-            <a [routerLink]="['/projects', project.slug]" class="content-link text-base">{{
-              project.title
-            }}</a>
-            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{{ project.description }}</p>
-            <p class="mt-2 font-mono text-xs text-ink-faint">
-              {{ statusLabels[project.status] }}
-              @if (project.category) {
-                · {{ project.category }}
-              }
-              · {{ project.stack.join(', ') }}
-            </p>
+          <li class="grid gap-4 border-b border-line py-5 last:border-b-0 sm:grid-cols-[9rem_minmax(0,1fr)]">
+            <app-project-cover [category]="project.category ?? 'Project'" />
+            <div>
+              <a [routerLink]="['/projects', project.slug]" class="content-link text-base">{{
+                project.title
+              }}</a>
+              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{{ project.description }}</p>
+              <p class="mt-2 font-mono text-xs text-ink-faint">
+                <span class="status-dot" aria-hidden="true"></span>{{ statusLabels[project.status] }}
+                @if (project.category) {
+                  · {{ project.category }}
+                }
+                · {{ project.stack.join(', ') }}
+              </p>
+            </div>
           </li>
         }
       </ol>

@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { profileLinks } from '../../../config/profile-links';
 import { groupCompetencies, profile } from '../../../config/profile';
-import { site } from '../../../config/site.config';
+import { formatLocation, site } from '../../../config/site.config';
 import { projects } from '../../../content/registry';
 import { featuredProjects } from '../../core/content/selections';
 import { CredentialList } from '../../shared/profile/credential-list';
@@ -19,8 +19,10 @@ export class ResumePage {
   private readonly document = inject(DOCUMENT);
 
   protected readonly site = site;
+  protected readonly location = formatLocation(site.location);
   protected readonly links = profileLinks(site);
   protected readonly groups = groupCompetencies(profile.competencies);
+  protected readonly experienceNote = profile.experienceNote;
   protected readonly employment = profile.employment;
   protected readonly education = profile.education;
   protected readonly certifications = profile.certifications;

@@ -2,6 +2,7 @@ export interface CommandItem {
   label: string;
   path: string;
   description: string;
+  group?: string;
 }
 
 export function moveActiveIndex(current: number, count: number, direction: 1 | -1): number {

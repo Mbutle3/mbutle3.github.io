@@ -10,6 +10,23 @@ export const articles: readonly ArticleDocument[] = [];
 
 export const notes: readonly NoteDocument[] = [];
 
-export const projects: readonly ProjectDocument[] = [];
+export const projects: readonly ProjectDocument[] = [
+  {
+    "title": "Constantime",
+    "description": "A software platform in development for practicing data structures and algorithms through structured practice, progress tracking, spaced repetition, and algorithm recognition.",
+    "status": "in-progress",
+    "category": "Educational Software",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "IndexedDB",
+      "Supabase"
+    ],
+    "featured": true,
+    "slug": "constantime"
+  }
+];
 
 export const experiments: readonly ExperimentDocument[] = [];

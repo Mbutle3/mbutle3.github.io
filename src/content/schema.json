@@ -23,7 +23,14 @@
     "Cloud Computing",
     "Artificial Intelligence"
   ],
-  "projectCategories": ["Application", "Library", "Service", "Tooling", "Research"],
+  "projectCategories": [
+    "Application",
+    "Library",
+    "Service",
+    "Tooling",
+    "Educational Software",
+    "Research"
+  ],
   "projectStatuses": ["idea", "in-progress", "completed", "archived"],
   "experimentStatuses": ["planned", "in-progress", "complete"]
 }
